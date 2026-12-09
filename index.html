@@ -31,12 +31,12 @@
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       "dateCreated": "2026-07-10T11:15:17+09:00",
-      "dateModified": "2026-10-28T23:04:56+09:00",
+      "dateModified": "2026-12-09",
       "mainEntity": {
         "@type": "Person",
         "name": "Chongzhi Yin",
         "alternateName": ["殷翀之", "يين شونچي"],
-        "description": "I investigate how cloud-scale turbulence and microscopic droplets shape one another. Using particle-based numerical methods, I seek to make the hidden life histories of clouds measurable.",
+        "description": "Cloud microphysics researcher developing particle-based methods and Lagrangian tracking in SCALE-SDM to study entrainment, mixing, and precipitation formation.",
         "jobTitle": "Specially Appointed Assistant Professor",
         "worksFor": {
           "@type": "CollegeOrUniversity",
@@ -2765,6 +2765,8 @@
       .icon { forced-color-adjust: auto; }
     }
   </style>
+  <link rel="stylesheet" href="assets/research-updates.css">
+  <script src="assets/research-tools.js" defer></script>
 </head>
 <body>
   <svg class="liquid-glass-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -2784,7 +2786,7 @@
 
         <nav class="nav-links" aria-label="Primary navigation" data-copy-aria="navAria" data-liquid-glass="pill">
           <a href="#top" data-smooth-scroll><span class="icon icon-home" aria-hidden="true"></span><span data-copy="navHome">Home</span></a>
-          <a href="#research" data-smooth-scroll><span class="icon icon-research" aria-hidden="true"></span><span data-copy="navResearch">Research</span></a>
+          <a href="#featured" data-smooth-scroll><span class="icon icon-research" aria-hidden="true"></span><span data-copy="navResearch">Research</span></a>
           <a href="https://cloud-physics-lab.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Cloud Physics Lab in a new tab; sign-in required" data-copy-aria="labAria"><span data-copy="navLab">Cloud Physics Lab</span><span class="icon icon-external" aria-hidden="true"></span></a>
           <a href="#profile" data-smooth-scroll><span class="icon icon-profile" aria-hidden="true"></span><span data-copy="navAbout">Profile</span></a>
           <a href="#links" data-smooth-scroll><span class="icon icon-links" aria-hidden="true"></span><span data-copy="navLinks">Links</span></a>
@@ -2835,13 +2837,18 @@
           <div class="eyebrow" data-copy="eyebrow">Atmospheric Science · Numerical Modelling</div>
           <h1><bdi dir="auto" data-copy="heroPrimaryName">Chongzhi YIN</bdi> <span class="native-name" dir="auto" data-copy="heroSecondaryName">殷翀之</span> <span class="degree" dir="ltr">Ph.D.</span></h1>
           <p class="role" data-copy="role">Specially Appointed Assistant Professor <span>— Graduate School of Information Science, University of Hyogo</span></p>
-          <p class="intro" data-copy="intro">I investigate how cloud-scale turbulence and microscopic droplets shape one another. Using particle-based numerical methods, I seek to make the hidden life histories of clouds measurable.</p>
-          <div class="actions profile-dock" id="profiles" aria-label="Academic profiles and CV" data-copy-aria="profilesAria" data-liquid-glass="panel">
+          <p class="intro" data-copy="intro">I develop particle-tracking methods in SCALE-SDM and use large-eddy simulations to study entrainment–mixing and precipitation formation.</p>
+          <div class="primary-actions">
+            <a class="action-link is-primary" href="#featured" data-smooth-scroll data-copy="primaryResearch">Featured research</a>
+            <a class="action-link" href="assets/chongzhi-yin-cv.pdf" target="_blank" rel="noopener noreferrer" data-copy-aria="cvAria"><span class="icon icon-cv" aria-hidden="true"></span><bdi dir="ltr">CV</bdi></a>
+            <a class="action-link" href="mailto:chongzhi.yin@gsis.u-hyogo.ac.jp"><span class="icon icon-contact" aria-hidden="true"></span><span data-copy="emailLink">Email</span></a>
+          </div>
+          <p class="cv-updated" data-copy="cvUpdated">CV · Updated October 2026</p>
+          <div class="actions profile-dock" id="profiles" aria-label="Academic profiles" data-copy-aria="profilesAria" data-liquid-glass="panel">
             <a class="profile-button" href="https://orcid.org/0000-0002-0105-0144" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile, opens in a new tab" data-copy-aria="orcidAria"><span class="icon icon-orcid" aria-hidden="true"></span><bdi dir="ltr">ORCID</bdi></a>
             <a class="profile-button" href="https://scholar.google.com/citations?user=8Tz-CxQAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile, opens in a new tab" data-copy-aria="scholarAria"><span class="icon icon-scholar" aria-hidden="true"></span><bdi dir="ltr">Google Scholar</bdi></a>
             <a class="profile-button" href="https://www.researchgate.net/profile/Chongzhi-Yin?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile, opens in a new tab" data-copy-aria="researchGateAria"><span class="icon icon-researchgate" aria-hidden="true"></span><bdi dir="ltr">ResearchGate</bdi></a>
             <a class="profile-button" href="https://github.com/wangyouyue" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab" data-copy-aria="githubAria"><span class="icon icon-github" aria-hidden="true"></span><bdi dir="ltr">GitHub</bdi></a>
-            <a class="profile-button" href="assets/chongzhi-yin-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Curriculum vitae PDF on this site, opens in a new tab" data-copy-aria="cvAria"><span class="icon icon-cv" aria-hidden="true"></span><bdi dir="ltr">CV</bdi></a>
           </div>
           <figure class="hilbert-quote" lang="de" dir="ltr">
             <blockquote>Wir müssen wissen. Wir werden wissen.</blockquote>
@@ -2867,12 +2874,40 @@
         </div>
       </section>
 
+      <section class="featured-study shell" id="featured" tabindex="-1" aria-labelledby="featured-title">
+        <p class="section-kicker" data-copy="featuredKicker">Featured method · TPHT</p>
+        <div class="study-layout">
+          <div class="study-copy">
+            <h2 id="featured-title" data-copy="featuredTitle">Reconstructing selected super-droplet histories</h2>
+            <p class="study-lead" data-copy="featuredLead">Two-Pass Hybrid Tracking (TPHT) identifies particles of interest in SCALE-SDM and reconstructs their saved histories to diagnose cloud-microphysical processes.</p>
+            <dl class="study-steps">
+              <div><dt data-copy="stepSelectTitle">Identify the targets</dt><dd data-copy="stepSelectText">Run the simulation once and record the identities of super-droplets that meet the prescribed conditions.</dd></div>
+              <div><dt data-copy="stepReconstructTitle">Reconstruct their histories</dt><dd data-copy="stepReconstructText">Repeat the same time interval from the same initial physical and random-number states, saving the backward links needed for those targets.</dd></div>
+            </dl>
+            <div class="resource-links">
+              <a class="resource-button" href="https://doi.org/10.5194/gmd-19-9993-2026" target="_blank" rel="noopener noreferrer" data-copy="paperLink">Paper</a>
+              <a class="resource-button" href="https://doi.org/10.5281/zenodo.20659293" target="_blank" rel="noopener noreferrer" data-copy="codeLink">Archived code</a>
+              <a class="resource-button" href="https://doi.org/10.5281/zenodo.20658816" target="_blank" rel="noopener noreferrer" data-copy="videoLink">Video record</a>
+              <button type="button" class="resource-button" data-citation="tpht" aria-haspopup="dialog" aria-controls="citation-dialog" data-copy="citeLink">Cite</button>
+            </div>
+            <p class="data-note"><a href="https://github.com/wangyouyue/SDM_product-230225_Yin-SD_tracking" target="_blank" rel="noopener noreferrer" data-copy="developmentLink">Development repository</a><span data-copy="dataAvailability">Code, configurations and analysis scripts are publicly archived. Full simulation outputs are available from the corresponding author on request.</span></p>
+          </div>
+          <figure class="study-media">
+            <video id="tpht-video" controls playsinline preload="none" poster="assets/tpht-poster.jpg" aria-describedby="tpht-video-caption" data-copy-aria="videoLabel">
+              <source src="https://zenodo.org/records/20658816/files/tpht_predecessor_final10_07_3d_no_subsample_alpha0025_qr045_0-4200s.mp4?download=1" type="video/mp4">
+              <a href="https://zenodo.org/records/20658816" data-copy="videoFallback">View the video on Zenodo</a>
+            </video>
+            <figcaption id="tpht-video-caption"><strong data-copy="videoLabel">DYCOMS-II RF02 · 0–70 min</strong><br><span data-copy="videoCaption">Three selected super-droplet histories, shown with the simulated cloud and rain fields. Grey shading indicates cloud water; orange-red squares indicate rain water. Trajectory colour indicates super-droplet radius. This is a diagnostic visualisation.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section class="research" id="research" tabindex="-1">
         <div class="shell">
           <div class="section-head">
             <div>
               <p class="section-kicker" data-copy="sectionKicker">Current &amp; recent work</p>
-              <h2 data-copy="sectionTitle">Selected Research</h2>
+              <h2 data-copy="sectionTitle">Selected publications</h2>
             </div>
           </div>
 
@@ -2884,6 +2919,7 @@
               </a>
               <p class="card-authors">Yin, C., Shima, S.-I., &amp; Lu, C.</p>
               <div class="card-topic">Geoscientific Model Development · 19(20), 9993–10022</div>
+              <div class="paper-actions"><a href="https://doi.org/10.5194/gmd-19-9993-2026" target="_blank" rel="noopener noreferrer" data-copy="paperLink">Paper</a><a href="https://doi.org/10.5281/zenodo.20659293" target="_blank" rel="noopener noreferrer" data-copy="codeLink">Archived code</a><button type="button" data-citation="tpht" aria-haspopup="dialog" aria-controls="citation-dialog" data-copy="citeLink">Cite</button></div>
             </article>
             <article class="research-card" lang="en" dir="ltr">
               <div class="card-meta"><span>2026 · Article</span><span class="card-index">02</span></div>
@@ -2892,6 +2928,7 @@
               </a>
               <p class="card-authors">Yin, C., Shima, S., Lu, C., Gao, S., &amp; Xu, X.</p>
               <div class="card-topic">Advances in Atmospheric Sciences · 43(4), 845–860</div>
+              <div class="paper-actions"><a href="https://doi.org/10.1007/s00376-025-5043-z" target="_blank" rel="noopener noreferrer" data-copy="paperLink">Paper</a><button type="button" data-citation="entrainment" aria-haspopup="dialog" aria-controls="citation-dialog" data-copy="citeLink">Cite</button></div>
             </article>
             <article class="research-card" lang="en" dir="ltr">
               <div class="card-meta"><span>2024 · Article</span><span class="card-index">03</span></div>
@@ -2900,6 +2937,7 @@
               </a>
               <p class="card-authors">Yin, C., Shima, S., Xue, L., &amp; Lu, C.</p>
               <div class="card-topic">Geoscientific Model Development · 17(13), 5167–5189</div>
+              <div class="paper-actions"><a href="https://doi.org/10.5194/gmd-17-5167-2024" target="_blank" rel="noopener noreferrer" data-copy="paperLink">Paper</a><button type="button" data-citation="convergence" aria-haspopup="dialog" aria-controls="citation-dialog" data-copy="citeLink">Cite</button></div>
             </article>
           </div>
 
@@ -2910,16 +2948,36 @@
         </div>
       </section>
 
+      <section class="activity-section shell" id="activity" tabindex="-1" aria-labelledby="activity-title">
+        <p class="section-kicker" data-copy="activityKicker">Research & teaching</p>
+        <div class="activity-grid">
+          <section class="activity-column">
+            <h2 id="activity-title" data-copy="activityTitle">Recent updates</h2>
+            <ol class="activity-list">
+              <li><time datetime="2026-10-26">2026.10.26–27</time><p><a href="https://scale-sdm.github.io/2026/#program" target="_blank" rel="noopener noreferrer" data-copy="updateTutorial">Second SCALE-SDM hands-on tutorial, held in Kobe and online.</a></p></li>
+              <li><time datetime="2026-10-20">2026.10.20</time><p><a href="https://doi.org/10.5194/gmd-19-9993-2026" target="_blank" rel="noopener noreferrer" data-copy="updatePaper">The TPHT framework was published in Geoscientific Model Development.</a></p></li>
+            </ol>
+          </section>
+          <section class="activity-column" id="teaching" aria-labelledby="teaching-title">
+            <h2 id="teaching-title" data-copy="teachingTitle">Talks & teaching</h2>
+            <p data-copy="teachingText">Instructor for the SCALE-SDM wiki and TPHT sessions on 26 October 2026.</p>
+            <div class="resource-links"><a class="resource-button" href="https://scale-sdm.github.io/2026/#program" target="_blank" rel="noopener noreferrer" data-copy="tutorialLink">Program</a><a class="resource-button" href="https://scale-sdm.github.io/" target="_blank" rel="noopener noreferrer" data-copy="tutorialMaterialsLink">Tutorial site</a></div>
+            <h3 data-copy="currentWorkTitle">UAE convective clouds</h3>
+            <p data-copy="currentWorkText">Ongoing SCALE-SDM large-eddy simulations of UAE convective clouds and idealised rain-enhancement sensitivity experiments within UAEREP.</p>
+          </section>
+        </div>
+      </section>
+
       <section class="details" id="profile" tabindex="-1">
         <div class="shell details-grid">
           <div>
             <p class="section-kicker" data-copy="profileKicker">Research profile</p>
             <h2 data-copy="profileTitle">Cloud physics, resolved particle by particle.</h2>
-            <p class="body-copy" data-copy="profileBody">My work sits at the intersection of cloud microphysics, turbulence, and computational science. I develop particle-based methods for SCALE-SDM and use high-resolution simulations to understand entrainment-mixing, precipitation initiation, and the lifecycle of individual hydrometeors.</p>
+            <p class="body-copy" data-copy="profileBody">In the Super-Droplet Method, a super-droplet is a computational particle representing many real particles. I combine SCALE-SDM method development, selected-particle histories and large-eddy simulations to study cloud microphysics and turbulence.</p>
             <div class="interest-list">
               <p><span>01</span><span class="interest-copy"><strong data-copy="interest1">Lagrangian particle-based microphysics</strong><small data-copy="interest1Detail">Super-Droplet Method development, numerical convergence, and cloud microphysics parameterization.</small></span></p>
               <p><span>02</span><span class="interest-copy"><strong data-copy="interest2">Turbulence–microphysics interactions</strong><small data-copy="interest2Detail">Large-eddy and direct numerical simulations of entrainment, mixing, and precipitation initiation.</small></span></p>
-              <p><span>03</span><span class="interest-copy"><strong data-copy="interest3">Lagrangian particle tracking</strong><small data-copy="interest3Detail">Forward, backward and Two-Pass Hybrid Tracking (TPHT) for reconstructing selected cloud-particle histories in SCALE-SDM.</small></span></p>
+              <p><span>03</span><span class="interest-copy"><strong data-copy="interest3">Lagrangian particle tracking</strong><small data-copy="interest3Detail">Forward tracking, backward tracking and Two-Pass Hybrid Tracking (TPHT) for reconstructing the saved histories of selected super-droplets in SCALE-SDM.</small></span></p>
               <p><span>04</span><span class="interest-copy"><strong data-copy="interest4">Scalable cloud simulation</strong><small data-copy="interest4Detail">High-performance computing with SCALE-SDM, MPI, OpenMP, Fortran, and Python workflows.</small></span></p>
             </div>
           </div>
@@ -3034,7 +3092,7 @@
         </div>
         <p class="shell acknowledgment"><span data-copy="ackBefore">This site was created with assistance from </span><button class="chatgpt-egg-trigger" type="button" aria-haspopup="dialog" aria-controls="chatgpt-easter-egg" aria-expanded="false" aria-label="Open the ChatGPT easter egg" data-easter-egg-open data-copy-aria="eggOpenAria"><bdi dir="ltr">ChatGPT</bdi></button><span data-copy="ackAfter">. Thanks also to Dr. Manhal Alhilali for suggestions and inspiration.</span><span class="ack-glass-credit"><span data-copy="ackGlassBefore">Liquid Glass adapted from </span><a href="https://github.com/rdev/liquid-glass-react" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">rdev/liquid-glass-react</bdi></a><span data-copy="ackGlassAfter">.</span></span><span class="ack-glass-credit"><a href="/impossible-station/" target="_blank" rel="noopener noreferrer" data-copy="stationLink" data-copy-aria="stationLinkAria" aria-label="Open The Impossible Station, a creative experiment by ChatGPT, in a new tab">The Impossible Station · by ChatGPT</a></span></p>
         <div class="shell offline-note">
-          <span data-copy="offlineLabel">Academic profile · Updated October 2026</span>
+          <span data-copy="offlineLabel">Academic profile · Updated December 2026</span>
           <span data-copy="copyrightLine"><bdi dir="ltr">© 2026 Chongzhi Yin</bdi></span>
         </div>
       </section>
@@ -3063,6 +3121,16 @@
     </dialog>
   </div>
 
+  <dialog class="citation-dialog" id="citation-dialog" aria-labelledby="citation-title">
+    <form method="dialog"><button class="citation-close" data-copy-aria="citationClose" aria-label="Close citation dialog" type="submit">×</button></form>
+    <h2 id="citation-title" data-copy="citationTitle">Cite this paper</h2>
+    <p id="citation-paper-title" lang="en" dir="ltr"></p>
+    <pre tabindex="0" aria-label="BibTeX" dir="ltr"><code id="citation-text"></code></pre>
+    <p class="citation-hint" data-copy="citationHint">BibTeX for the published article.</p>
+    <div class="citation-actions"><button type="button" class="resource-button" id="copy-citation" data-copy="citationCopy">Copy BibTeX</button><a class="resource-button" id="download-citation" href="assets/citations/yin2026tpht.bib" download data-copy="citationDownload">Download BibTeX</a></div>
+    <p class="citation-status" id="citation-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="assets/research-copy.js"></script>
   <script>
     const translations = {
       en: {
@@ -3071,7 +3139,7 @@
         identityName: 'Chongzhi Yin', heroPrimaryName: 'Chongzhi YIN', heroSecondaryName: '殷翀之', copyrightLine: '<bdi dir="ltr">© 2026 Chongzhi Yin</bdi>',
         identityAria: 'Chongzhi Yin, home', cinematicEggOpenAria: 'Play the Shima Lab intro', navAria: 'Primary navigation', languageAria: 'Language selection', languageTriggerAria: 'Choose language',
         themeSystemAria: 'Use system appearance', themeLightAria: 'Use light appearance', themeDarkAria: 'Use dark appearance',
-        profilesAria: 'Academic profiles and CV', orcidAria: 'ORCID profile, opens in a new tab', scholarAria: 'Google Scholar profile, opens in a new tab', researchGateAria: 'ResearchGate profile, opens in a new tab', githubAria: 'GitHub profile, opens in a new tab', cvAria: 'Curriculum vitae PDF on this site, opens in a new tab',
+        profilesAria: "Academic profiles", orcidAria: 'ORCID profile, opens in a new tab', scholarAria: 'Google Scholar profile, opens in a new tab', researchGateAria: 'ResearchGate profile, opens in a new tab', githubAria: 'GitHub profile, opens in a new tab', cvAria: 'Curriculum vitae PDF on this site, opens in a new tab',
         linksAria: 'Related academic links', shimaAria: 'Visit Shima Lab in a new tab', manhalAria: "Visit Dr. Manhal Alhilali's website in a new tab", inyeobAria: "Visit Dr. Inyeob La's website in a new tab", backTopAria: 'Back to top',
         fieldAria: 'Abstract cloud microphysics field across droplet and cloud scales',
         navHome: 'Home', navResearch: 'Research', navAbout: 'Profile', navLinks: 'Links', navConnect: 'Contact',
@@ -3079,20 +3147,20 @@
         themeLegend: 'Appearance', themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
         eyebrow: 'Atmospheric Science · Cloud Microphysics',
         role: 'Specially Appointed Assistant Professor <span>— Graduate School of Information Science, University of Hyogo</span>',
-        intro: 'I investigate how cloud-scale turbulence and microscopic droplets shape one another. Using particle-based numerical methods, I seek to make the hidden life histories of clouds measurable.',
+        intro: "I develop particle-tracking methods in SCALE-SDM and use large-eddy simulations to study entrainment–mixing and precipitation formation.",
         explore: 'Explore selected research', profile: 'View academic profiles',
         fieldLabelA: 'LES field', fieldLabelB: 'Droplet ensemble', fieldLabelC: 'Lagrangian path',
         plateTitle: 'Clouds across scales', plateText: 'From individual super-droplets to turbulent cloud systems.',
-        sectionKicker: 'Current & recent work', sectionTitle: 'Selected Research',
+        sectionKicker: 'Current & recent work', sectionTitle: "Selected publications",
         footerLeft: 'Computational cloud physics · Open science',
         profileKicker: 'Research profile', profileTitle: 'Cloud physics, resolved particle by particle.',
-        profileBody: 'My work sits at the intersection of cloud microphysics, turbulence, and computational science. I develop particle-based methods for SCALE-SDM and use high-resolution simulations to understand entrainment-mixing, precipitation initiation, and the lifecycle of individual hydrometeors.',
+        profileBody: "In the Super-Droplet Method, a super-droplet is a computational particle representing many real particles. I combine SCALE-SDM method development, selected-particle histories and large-eddy simulations to study cloud microphysics and turbulence.",
         interest1: 'Lagrangian particle-based microphysics',
         interest1Detail: 'Super-Droplet Method development, numerical convergence, and cloud microphysics parameterization.',
         interest2: 'Turbulence–microphysics interactions',
         interest2Detail: 'Large-eddy and direct numerical simulations of entrainment, mixing, and precipitation initiation.',
         interest3: 'Lagrangian particle tracking',
-        interest3Detail: 'Forward, backward and Two-Pass Hybrid Tracking (TPHT) for reconstructing selected cloud-particle histories in SCALE-SDM.',
+        interest3Detail: "Forward tracking, backward tracking and Two-Pass Hybrid Tracking (TPHT) for reconstructing the saved histories of selected super-droplets in SCALE-SDM.",
         interest4: 'Scalable cloud simulation',
         interest4Detail: 'High-performance computing with SCALE-SDM, MPI, OpenMP, Fortran, and Python workflows.',
         pathKicker: 'Academic path', pathTitle: 'Appointments & education',
@@ -3116,7 +3184,7 @@
         eggInstruction: 'Press Escape or activate the close button to return to the page.',
         eggImageAlt: 'Humorous cartoon of a character saluting under the words “Sworn loyalty to ChatGPT”, with the ChatGPT emblem on the hat.', backTop: 'Back to top',
         stationLink: "The Impossible Station · by ChatGPT", stationLinkAria: "Open The Impossible Station, a creative experiment by ChatGPT, in a new tab",
-        offlineLabel: 'Academic profile · Updated October 2026'
+        offlineLabel: "Academic profile · Updated December 2026"
       },
       'zh-Hans': {
         pageTitle: '殷翀之 — 云微物理',
@@ -3124,7 +3192,7 @@
         identityName: 'Chongzhi Yin', heroPrimaryName: 'Chongzhi YIN', heroSecondaryName: '殷翀之', copyrightLine: '<bdi dir="ltr">© 2026 Chongzhi Yin</bdi>',
         identityAria: '殷翀之，返回页面顶部', cinematicEggOpenAria: '播放 Shima Lab 开场动画', navAria: '主导航', languageAria: '语言选择', languageTriggerAria: '选择语言',
         themeSystemAria: '使用系统外观', themeLightAria: '使用亮色外观', themeDarkAria: '使用暗色外观',
-        profilesAria: '学术主页与个人简历', orcidAria: 'ORCID 主页，在新标签页打开', scholarAria: 'Google Scholar 主页，在新标签页打开', researchGateAria: 'ResearchGate 主页，在新标签页打开', githubAria: 'GitHub 主页，在新标签页打开', cvAria: '本站个人简历 PDF，在新标签页打开',
+        profilesAria: "学术主页链接", orcidAria: 'ORCID 主页，在新标签页打开', scholarAria: 'Google Scholar 主页，在新标签页打开', researchGateAria: 'ResearchGate 主页，在新标签页打开', githubAria: 'GitHub 主页，在新标签页打开', cvAria: '本站个人简历 PDF，在新标签页打开',
         linksAria: '友情链接', shimaAria: '在新标签页访问 Shima Lab', manhalAria: '在新标签页访问 Manhal Alhilali 博士的个人主页', inyeobAria: '在新标签页访问罗仁烨 博士的个人主页', backTopAria: '返回页面顶部',
         fieldAria: '展示云滴到云尺度过程的抽象云微物理场示意图',
         navHome: '首页', navResearch: '研究', navAbout: '简介', navLinks: '友情链接', navConnect: '联系',
@@ -3132,32 +3200,32 @@
         themeLegend: '外观模式', themeSystem: '系统', themeLight: '亮色', themeDark: '暗色',
         eyebrow: '大气科学 · 云微物理',
         role: '特任助教 <span>— 兵库县立大学 大学院信息科学研究科</span>',
-        intro: '我研究云尺度湍流与微观云滴如何相互影响，并通过基于粒子的数值方法，试图让云中难以观测的粒子生命史变得可解析、可度量。',
+        intro: "我开发 SCALE-SDM 中的粒子追踪方法，并通过大涡模拟研究卷入混合与降水形成。",
         explore: '浏览代表研究', profile: '查看学术主页',
         fieldLabelA: 'LES 云场', fieldLabelB: '云滴集合', fieldLabelC: '拉格朗日路径',
         plateTitle: '跨尺度理解云', plateText: '从单个超水滴到湍流云系统。',
-        sectionKicker: '当前与近期工作', sectionTitle: '代表研究',
+        sectionKicker: '当前与近期工作', sectionTitle: "代表论文",
         footerLeft: '计算云物理 · 开放科学',
         profileKicker: '个人简介', profileTitle: '逐粒子解析云物理过程。',
-        profileBody: '我的研究位于云微物理、湍流与计算科学的交叉地带。我开发 SCALE-SDM 的粒子方法，并使用高分辨率模拟研究卷入混合、降水起始以及单个水凝物粒子的生命史。',
+        profileBody: "在超水滴法中，一个超水滴是代表许多真实粒子的计算粒子。我结合 SCALE-SDM 方法开发、选定粒子的历史和大涡模拟，研究云微物理与湍流。",
         interest1: '拉格朗日粒子云微物理',
         interest1Detail: '超水滴法（SDM）开发、数值收敛与云微物理参数化。',
         interest2: '湍流—微物理相互作用',
         interest2Detail: '通过大涡模拟与直接数值模拟研究卷入、混合和降水起始。',
         interest3: '拉格朗日粒子追踪',
-        interest3Detail: '在 SCALE-SDM 中使用前向、后向与 Two-Pass Hybrid Tracking (TPHT)，重建选定云粒子的历史。',
+        interest3Detail: "在 SCALE-SDM 中利用前向追踪、后向追踪和两遍混合追踪（TPHT），重建选定超水滴已保存的历史。",
         interest4: '可扩展云模拟',
         interest4Detail: '基于 SCALE-SDM、MPI、OpenMP、Fortran 与 Python 的高性能计算。',
         pathKicker: '学术路径', pathTitle: '任职与教育经历',
-        exp1Period: '2026年3月 — 至今', exp1Role: '特任助教', exp1Place: '兵库县立大学 · Shima Lab · 日本神户', exp1Detail: '在 UAEREP 框架下，使用 SCALE-SDM 模拟阿联酋对流云，并开展理想化增雨敏感性数值试验。',
+        exp1Period: '2026年3月 — 至今', exp1Role: '特任助教', exp1Place: '兵库县立大学 · 岛研究室 · 日本神户', exp1Detail: '在 UAEREP 框架下，使用 SCALE-SDM 模拟阿联酋对流云，并开展理想化增雨敏感性数值试验。',
         exp2Period: '2019 — 2025', exp2Role: '大气物理学与大气环境博士', exp2Place: '南京信息工程大学', exp2Detail: '研究超水滴法的数值收敛性与层积云的宏观特征和微物理特征。',
-        exp3Period: '2020 — 2022', exp3Role: '研究生（Research Student）', exp3Place: '兵库县立大学 · Shima Lab · 日本神户', exp3Detail: '开发并应用拉格朗日云微物理方案。',
+        exp3Period: '2020 — 2022', exp3Role: '研究生（Research Student）', exp3Place: '兵库县立大学 · 岛研究室 · 日本神户', exp3Detail: '开发并应用拉格朗日云微物理方案。',
         honorsKicker: '荣誉', honorsTitle: '代表荣誉',
         honor1Title: '中国气象科技十大进展', honor1Detail: '团队成员，第 13 完成人。',
         honor2Title: '优秀口头报告奖', honor2Detail: '第七届全国中尺度气象学术研讨会。',
         honor3Title: '国家留学基金委奖学金', honor3Detail: '国家建设高水平大学公派研究生项目，赴日联合培养。',
         linksKicker: '学术网络', linksTitle: '友情链接', linksIntro: '与本站研究相关的实验室与同行主页。',
-        shimaName: '<bdi dir="ltr">Shima Lab</bdi>', shimaDesc: '云微物理研究团队', manhalName: '<bdi dir="ltr">Manhal Alhilali</bdi> 博士', manhalDesc: '个人学术主页',
+        shimaName: '岛研究室', shimaDesc: '云微物理研究团队', manhalName: '<bdi dir="ltr">Manhal Alhilali</bdi> 博士', manhalDesc: '个人学术主页',
         inyeobName: '罗仁烨 博士', inyeobDesc: '个人学术主页',
         contactKicker: '联系', contactTitle: '欢迎交流云物理与数值模拟研究。', contactBody: '如需合作、邀请报告，或讨论 SCALE-SDM 与粒子追踪方法，欢迎通过机构邮箱联系。',
         emailLabel: '机构邮箱', addressLabel: '通讯地址', addressValue: '〒650-0047 日本兵库县神户市中央区港岛南町7-1-28',
@@ -3169,7 +3237,7 @@
         eggInstruction: '按 Esc 键或使用关闭按钮返回页面。',
         eggImageAlt: '幽默插图：角色敬礼，上方写着“誓死效忠 ChatGPT”，帽子上有 ChatGPT 标志。', backTop: '返回顶部',
         stationLink: "不可能车站 · ChatGPT 创作", stationLinkAria: "在新标签页打开 ChatGPT 创作实验：不可能车站",
-        offlineLabel: '个人学术主页 · 2026 年 10 月更新'
+        offlineLabel: "学术主页 · 2026 年 12 月更新"
       },
       ja: {
         pageTitle: '殷翀之 — 雲微物理',
@@ -3177,7 +3245,7 @@
         identityName: 'Chongzhi Yin', heroPrimaryName: 'Chongzhi YIN', heroSecondaryName: '殷翀之', copyrightLine: '<bdi dir="ltr">© 2026 Chongzhi Yin</bdi>',
         identityAria: '殷翀之、ホームへ', cinematicEggOpenAria: '島研究室のイントロ映像を再生', navAria: 'メインナビゲーション', languageAria: '言語選択', languageTriggerAria: '言語を選択',
         themeSystemAria: 'システムの外観を使用', themeLightAria: 'ライト表示を使用', themeDarkAria: 'ダーク表示を使用',
-        profilesAria: '研究者プロフィールと履歴書', orcidAria: 'ORCID プロフィール、新しいタブで開きます', scholarAria: 'Google Scholar プロフィール、新しいタブで開きます', researchGateAria: 'ResearchGate プロフィール、新しいタブで開きます', githubAria: 'GitHub プロフィール、新しいタブで開きます', cvAria: 'このサイトの履歴書 PDF、新しいタブで開きます',
+        profilesAria: "研究者プロフィールへのリンク", orcidAria: 'ORCID プロフィール、新しいタブで開きます', scholarAria: 'Google Scholar プロフィール、新しいタブで開きます', researchGateAria: 'ResearchGate プロフィール、新しいタブで開きます', githubAria: 'GitHub プロフィール、新しいタブで開きます', cvAria: 'このサイトの履歴書 PDF、新しいタブで開きます',
         linksAria: '関連リンク', shimaAria: '島研究室を新しいタブで開きます', manhalAria: 'マンハル・アルヒラリ 博士のウェブサイトを新しいタブで開きます', inyeobAria: 'ラ・イニョプ 博士のウェブサイトを新しいタブで開きます', backTopAria: 'ページ上部へ戻る',
         fieldAria: '雲粒から雲スケールまでを表す雲微物理場の抽象図',
         navHome: 'ホーム', navResearch: '研究', navAbout: 'プロフィール', navLinks: 'リンク', navConnect: '連絡先',
@@ -3185,20 +3253,20 @@
         themeLegend: '外観モード', themeSystem: 'システム', themeLight: 'ライト', themeDark: 'ダーク',
         eyebrow: '大気科学・雲微物理',
         role: '特任助教 <span>— 兵庫県立大学 大学院情報科学研究科</span>',
-        intro: '雲スケールの乱流と微小な雲粒がどのように影響し合うかを研究しています。粒子ベースの数値手法を用いて、雲内では観測が難しい粒子の履歴を解析し、定量化することを試みています。',
+        intro: "SCALE-SDM の粒子追跡手法を開発し、ラージ・エディ・シミュレーションによりエントレインメント・混合と降水形成を研究しています。",
         explore: '主な研究を見る', profile: '研究者プロフィール',
         fieldLabelA: 'LESによる雲場', fieldLabelB: '雲粒集団', fieldLabelC: 'ラグランジュ粒子軌跡',
         plateTitle: 'スケールを越えて雲を捉える', plateText: '個々の超水滴から乱流雲システムまで。',
-        sectionKicker: '現在および最近の研究', sectionTitle: '主な研究',
+        sectionKicker: '現在および最近の研究', sectionTitle: "主な論文",
         footerLeft: '計算雲物理 · オープンサイエンス',
         profileKicker: 'プロフィール', profileTitle: '粒子一つ一つから捉える雲物理。',
-        profileBody: '雲微物理、乱流、計算科学の接点で研究を進めています。SCALE-SDM の粒子ベース手法を開発し、高解像度シミュレーションにより、エントレインメント・混合、降水形成の初期過程、個々の雲・降水粒子のライフサイクルを調べています。',
+        profileBody: "超水滴法では、一つの超水滴が多数の実粒子を代表する計算粒子です。SCALE-SDM の手法開発、選択した粒子の履歴、ラージ・エディ・シミュレーションを組み合わせ、雲微物理と乱流を研究しています。",
         interest1: 'ラグランジュ粒子ベース雲微物理',
         interest1Detail: '超水滴法（SDM）の開発、数値収束性、雲微物理パラメタリゼーション。',
         interest2: '乱流—微物理相互作用',
         interest2Detail: 'ラージ・エディ・シミュレーション（LES）と直接数値シミュレーション（DNS）によるエントレインメント、混合、降水形成初期過程の解析。',
         interest3: 'ラグランジュ粒子追跡',
-        interest3Detail: 'SCALE-SDM における前方・後方追跡と Two-Pass Hybrid Tracking (TPHT) による、選択した雲粒子の履歴再構成。',
+        interest3Detail: "SCALE-SDM の前方追跡、後方追跡、Two-Pass Hybrid Tracking（TPHT）により、選択した超水滴の保存済み履歴を再構成します。",
         interest4: 'スケーラブルな雲シミュレーション',
         interest4Detail: 'SCALE-SDM、MPI、OpenMP、Fortran、Python を用いた高性能計算。',
         pathKicker: 'アカデミックキャリア', pathTitle: '職歴・学歴',
@@ -3222,7 +3290,7 @@
         eggInstruction: 'Esc キーまたは閉じるボタンでページに戻れます。',
         eggImageAlt: '「ChatGPT に忠誠を誓う」と書かれ、帽子に ChatGPT のロゴを付けたキャラクターが敬礼するユーモラスなイラスト。', backTop: 'ページ上部へ',
         stationLink: "ありえない駅 · ChatGPT 作", stationLinkAria: "ChatGPT の創作実験「ありえない駅」を新しいタブで開く",
-        offlineLabel: '研究者プロフィール · 2026 年 10 月更新'
+        offlineLabel: "研究者プロフィール · 2026 年 12 月更新"
       },
       'zh-Hant': {
         pageTitle: '殷翀之 — 雲微物理',
@@ -3230,7 +3298,7 @@
         identityName: 'Chongzhi Yin', heroPrimaryName: 'Chongzhi YIN', heroSecondaryName: '殷翀之', copyrightLine: '<bdi dir="ltr">© 2026 Chongzhi Yin</bdi>',
         identityAria: '殷翀之，返回頁面頂端', cinematicEggOpenAria: '播放 Shima Lab 開場動畫', navAria: '主要導覽', languageAria: '語言選擇', languageTriggerAria: '選擇語言',
         themeSystemAria: '使用系統外觀', themeLightAria: '使用淺色外觀', themeDarkAria: '使用深色外觀',
-        profilesAria: '學術主頁與個人履歷', orcidAria: 'ORCID 主頁，在新分頁開啟', scholarAria: 'Google Scholar 主頁，在新分頁開啟', researchGateAria: 'ResearchGate 主頁，在新分頁開啟', githubAria: 'GitHub 主頁，在新分頁開啟', cvAria: '本站個人履歷 PDF，在新分頁開啟',
+        profilesAria: "學術主頁連結", orcidAria: 'ORCID 主頁，在新分頁開啟', scholarAria: 'Google Scholar 主頁，在新分頁開啟', researchGateAria: 'ResearchGate 主頁，在新分頁開啟', githubAria: 'GitHub 主頁，在新分頁開啟', cvAria: '本站個人履歷 PDF，在新分頁開啟',
         linksAria: '相關學術連結', shimaAria: '在新分頁開啟 Shima Lab', manhalAria: '在新分頁開啟 Manhal Alhilali 博士的個人主頁', inyeobAria: '在新分頁開啟羅仁燁 博士的個人主頁', backTopAria: '返回頁面頂端',
         fieldAria: '呈現雲滴至雲尺度過程的抽象雲微物理場示意圖',
         navHome: '首頁', navResearch: '研究', navAbout: '簡介', navLinks: '友情連結', navConnect: '聯絡',
@@ -3238,32 +3306,32 @@
         themeLegend: '外觀模式', themeSystem: '系統', themeLight: '淺色', themeDark: '深色',
         eyebrow: '大氣科學 · 雲微物理',
         role: '特任助教 <span>— 兵庫縣立大學 大學院資訊科學研究科</span>',
-        intro: '我研究雲尺度湍流與微小雲滴如何相互影響，並透過以粒子為基礎的數值方法，試圖讓雲中難以觀測的粒子生命史變得可解析、可度量。',
+        intro: "我開發 SCALE-SDM 中的粒子追蹤方法，並透過大渦模擬研究捲入混合與降水形成。",
         explore: '瀏覽代表研究', profile: '查看學術主頁',
         fieldLabelA: 'LES 雲場', fieldLabelB: '雲滴集合', fieldLabelC: '拉格朗日路徑',
         plateTitle: '跨尺度理解雲', plateText: '從單個超水滴到湍流雲系統。',
-        sectionKicker: '目前與近期工作', sectionTitle: '代表研究',
+        sectionKicker: '目前與近期工作', sectionTitle: "代表論文",
         footerLeft: '計算雲物理 · 開放科學',
         profileKicker: '個人簡介', profileTitle: '逐粒子解析雲物理過程。',
-        profileBody: '我的研究位於雲微物理、湍流與計算科學的交會處。我開發 SCALE-SDM 的粒子方法，並利用高解析度模擬研究捲入與混合、降水起始，以及單個水凝物粒子的生命史。',
+        profileBody: "在超水滴法中，一個超水滴是代表許多真實粒子的計算粒子。我結合 SCALE-SDM 方法開發、選定粒子的歷史與大渦模擬，研究雲微物理與湍流。",
         interest1: '拉格朗日粒子雲微物理',
         interest1Detail: '超水滴法（SDM）開發、數值收斂與雲微物理參數化。',
         interest2: '湍流—微物理相互作用',
         interest2Detail: '透過大渦模擬與直接數值模擬研究捲入、混合和降水起始。',
         interest3: '拉格朗日粒子追蹤',
-        interest3Detail: '在 SCALE-SDM 中使用前向、後向與 Two-Pass Hybrid Tracking (TPHT)，重建選定雲粒子的歷史。',
+        interest3Detail: "在 SCALE-SDM 中利用前向追蹤、後向追蹤與兩遍混合追蹤（TPHT），重建選定超水滴已儲存的歷史。",
         interest4: '可擴展雲模擬',
         interest4Detail: '以 SCALE-SDM、MPI、OpenMP、Fortran 與 Python 進行高效能運算。',
         pathKicker: '學術歷程', pathTitle: '任職與教育經歷',
-        exp1Period: '2026年3月 — 至今', exp1Role: '特任助教', exp1Place: '兵庫縣立大學 · Shima Lab · 日本神戶', exp1Detail: '在 UAEREP 框架下，使用 SCALE-SDM 模擬阿聯酋對流雲，並進行理想化增雨敏感性數值試驗。',
+        exp1Period: '2026年3月 — 至今', exp1Role: '特任助教', exp1Place: '兵庫縣立大學 · 島研究室 · 日本神戶', exp1Detail: '在 UAEREP 框架下，使用 SCALE-SDM 模擬阿聯酋對流雲，並進行理想化增雨敏感性數值試驗。',
         exp2Period: '2019 — 2025', exp2Role: '大氣物理學與大氣環境博士', exp2Place: '南京資訊工程大學', exp2Detail: '研究超水滴法的數值收斂性，以及層積雲的巨觀與微物理特性。',
-        exp3Period: '2020 — 2022', exp3Role: '研究生（Research Student）', exp3Place: '兵庫縣立大學 · Shima Lab · 日本神戶', exp3Detail: '開發並應用拉格朗日雲微物理方案。',
+        exp3Period: '2020 — 2022', exp3Role: '研究生（Research Student）', exp3Place: '兵庫縣立大學 · 島研究室 · 日本神戶', exp3Detail: '開發並應用拉格朗日雲微物理方案。',
         honorsKicker: '榮譽', honorsTitle: '代表榮譽',
         honor1Title: '中國氣象科技十大進展', honor1Detail: '團隊成員，第 13 完成人。',
         honor2Title: '優秀口頭報告獎', honor2Detail: '第七屆全國中尺度氣象學術研討會。',
         honor3Title: '國家留學基金管理委員會獎學金', honor3Detail: '國家建設高水平大學公派研究生計畫，赴日聯合培養。',
         linksKicker: '學術網絡', linksTitle: '友情連結', linksIntro: '與本站研究相關的實驗室及研究者主頁。',
-        shimaName: '<bdi dir="ltr">Shima Lab</bdi>', shimaDesc: '雲微物理研究團隊', manhalName: '<bdi dir="ltr">Manhal Alhilali</bdi> 博士', manhalDesc: '個人學術主頁',
+        shimaName: '島研究室', shimaDesc: '雲微物理研究團隊', manhalName: '<bdi dir="ltr">Manhal Alhilali</bdi> 博士', manhalDesc: '個人學術主頁',
         inyeobName: '羅仁燁 博士', inyeobDesc: '個人學術主頁',
         contactKicker: '聯絡', contactTitle: '歡迎交流雲物理與數值模擬研究。', contactBody: '如需合作、邀請演講，或討論 SCALE-SDM 與粒子追蹤方法，歡迎透過學校電子郵件聯絡。',
         emailLabel: '學校電子郵件', addressLabel: '通訊地址', addressValue: '〒650-0047 日本兵庫縣神戶市中央區港島南町7-1-28',
@@ -3275,7 +3343,7 @@
         eggInstruction: '按 Esc 鍵或使用關閉按鈕返回頁面。',
         eggImageAlt: '幽默插圖：角色敬禮，上方寫著「誓死效忠 ChatGPT」，帽子上有 ChatGPT 標誌。', backTop: '返回頂端',
         stationLink: "不可能車站 · ChatGPT 創作", stationLinkAria: "在新分頁開啟 ChatGPT 創作實驗：不可能車站",
-        offlineLabel: '個人學術主頁 · 2026 年 10 月更新'
+        offlineLabel: "學術主頁 · 2026 年 12 月更新"
       },
       ko: {
         pageTitle: 'Chongzhi Yin — 구름 미세물리',
@@ -3283,7 +3351,7 @@
         identityName: 'Chongzhi Yin', heroPrimaryName: 'Chongzhi YIN', heroSecondaryName: '殷翀之', copyrightLine: '<bdi dir="ltr">© 2026 Chongzhi Yin</bdi>',
         identityAria: 'Chongzhi Yin, 홈으로', cinematicEggOpenAria: 'Shima Lab 인트로 영상 재생', navAria: '주요 탐색 메뉴', languageAria: '언어 선택', languageTriggerAria: '언어 선택',
         themeSystemAria: '시스템 설정에 따른 화면 모드 사용', themeLightAria: '라이트 모드 사용', themeDarkAria: '다크 모드 사용',
-        profilesAria: '학술 프로필 및 이력서', orcidAria: 'ORCID 프로필, 새 탭에서 열림', scholarAria: 'Google Scholar 프로필, 새 탭에서 열림', researchGateAria: 'ResearchGate 프로필, 새 탭에서 열림', githubAria: 'GitHub 프로필, 새 탭에서 열림', cvAria: '이 사이트의 이력서 PDF, 새 탭에서 열림',
+        profilesAria: "학술 프로필 링크", orcidAria: 'ORCID 프로필, 새 탭에서 열림', scholarAria: 'Google Scholar 프로필, 새 탭에서 열림', researchGateAria: 'ResearchGate 프로필, 새 탭에서 열림', githubAria: 'GitHub 프로필, 새 탭에서 열림', cvAria: '이 사이트의 이력서 PDF, 새 탭에서 열림',
         linksAria: '관련 학술 링크', shimaAria: 'Shima Lab을 새 탭에서 열기', manhalAria: 'Manhal Alhilali 박사의 웹사이트를 새 탭에서 열기', inyeobAria: '라인엽 박사의 웹사이트를 새 탭에서 열기', backTopAria: '페이지 맨 위로 이동',
         fieldAria: '구름방울 규모에서 구름 규모까지의 구름미세물리 과정을 나타낸 추상화된 그림',
         navHome: '홈', navResearch: '연구', navAbout: '소개', navLinks: '관련 링크', navConnect: '연락처',
@@ -3291,20 +3359,20 @@
         themeLegend: '화면 모드', themeSystem: '시스템', themeLight: '라이트', themeDark: '다크',
         eyebrow: '대기과학 · 구름 미세물리',
         role: '특임 조교수 <span>— 효고현립대학교 대학원 정보과학연구과</span>',
-        intro: '저는 구름 규모의 난류와 미세한 구름방울이 서로 어떻게 영향을 주고받는지 연구합니다. 입자 기반 수치 기법을 활용하여 구름 안에서 직접 관측하기 어려운 입자의 생성, 성장, 변화 및 소멸 과정을 해석하고 정량화하고자 합니다.',
+        intro: "SCALE-SDM의 입자 추적 방법을 개발하고 큰에디모사를 통해 연행·혼합과 강수 형성을 연구합니다.",
         explore: '주요 연구 보기', profile: '학술 프로필 보기',
         fieldLabelA: 'LES 유동장', fieldLabelB: '구름방울 앙상블', fieldLabelC: '라그랑지안 궤적',
         plateTitle: '여러 규모에서 바라본 구름', plateText: '개별 슈퍼드롭에서 난류 구름 시스템까지.',
-        sectionKicker: '현재 및 최근 연구', sectionTitle: '주요 연구',
+        sectionKicker: '현재 및 최근 연구', sectionTitle: "대표 논문",
         footerLeft: '계산 구름물리 · 오픈 사이언스',
         profileKicker: '연구 소개', profileTitle: '개별 입자 수준에서 구름물리를 해석합니다.',
-        profileBody: '저의 연구는 구름미세물리, 난류, 계산과학의 접점에 있습니다. SCALE-SDM의 입자 기반 기법을 개발하고, 고해상도 수치모의를 통해 연행·혼합, 강수 생성 초기 과정, 개별 수상체의 생애주기를 연구합니다.',
+        profileBody: "슈퍼드롭법에서 하나의 슈퍼드롭은 다수의 실제 입자를 대표하는 계산 입자입니다. SCALE-SDM 방법 개발, 선택한 입자의 이력 및 큰에디모사를 결합하여 구름 미세물리와 난류를 연구합니다.",
         interest1: '라그랑지안 입자 기반 구름미세물리',
         interest1Detail: '슈퍼드롭법(Super-Droplet Method, SDM) 개발, 수치 수렴성 및 구름미세물리 모수화.',
         interest2: '난류–미세물리 상호작용',
         interest2Detail: '큰에디모사(LES)와 직접수치모사(DNS)를 이용한 연행·혼합 및 강수 생성 초기 과정 연구.',
         interest3: '라그랑지안 입자 추적',
-        interest3Detail: 'SCALE-SDM에서 순방향·역방향 추적과 Two-Pass Hybrid Tracking (TPHT)을 이용해 선택한 구름 입자의 이력을 복원합니다.',
+        interest3Detail: "SCALE-SDM의 순방향 추적, 역방향 추적 및 Two-Pass Hybrid Tracking(TPHT)을 이용하여 선택한 슈퍼드롭의 저장된 이력을 재구성합니다.",
         interest4: '확장성 높은 구름 모의',
         interest4Detail: 'SCALE-SDM, MPI, OpenMP, Fortran 및 Python 워크플로를 활용한 고성능 컴퓨팅.',
         pathKicker: '학술 경력', pathTitle: '경력 및 학력',
@@ -3328,7 +3396,7 @@
         eggInstruction: 'Esc 키 또는 닫기 버튼을 사용하여 페이지로 돌아갈 수 있습니다.',
         eggImageAlt: '“ChatGPT에 충성을 맹세한다”라는 문구 아래, ChatGPT 로고가 있는 모자를 쓴 캐릭터가 경례하는 유머러스한 그림.', backTop: '맨 위로',
         stationLink: "불가능한 역 · ChatGPT 작품", stationLinkAria: "ChatGPT의 창작 실험 ‘불가능한 역’을 새 탭에서 열기",
-        offlineLabel: '학술 프로필 · 2026년 10월 업데이트'
+        offlineLabel: "학술 프로필 · 2026년 12월 갱신"
       },
       ar: {
         pageTitle: 'يين شونچي — الفيزياء الدقيقة للسحب',
@@ -3336,7 +3404,7 @@
         identityName: 'يين شونچي', heroPrimaryName: 'يين شونچي', heroSecondaryName: 'Chongzhi Yin', copyrightLine: '<bdi dir="ltr">© 2026</bdi> يين شونچي',
         identityAria: 'يين شونچي، العودة إلى أعلى الصفحة', cinematicEggOpenAria: 'تشغيل مقدمة Shima Lab', navAria: 'التنقل الرئيسي', languageAria: 'اختيار اللغة', languageTriggerAria: 'اختيار اللغة',
         themeSystemAria: 'استخدام مظهر النظام', themeLightAria: 'استخدام المظهر الفاتح', themeDarkAria: 'استخدام المظهر الداكن',
-        profilesAria: 'الصفحات الأكاديمية والسيرة الذاتية', orcidAria: 'ملف ORCID، يُفتح في علامة تبويب جديدة', scholarAria: 'ملف Google Scholar، يُفتح في علامة تبويب جديدة', researchGateAria: 'ملف ResearchGate، يُفتح في علامة تبويب جديدة', githubAria: 'ملف GitHub، يُفتح في علامة تبويب جديدة', cvAria: 'السيرة الذاتية بصيغة PDF على هذا الموقع، تُفتح في علامة تبويب جديدة',
+        profilesAria: "روابط الصفحات الأكاديمية", orcidAria: 'ملف ORCID، يُفتح في علامة تبويب جديدة', scholarAria: 'ملف Google Scholar، يُفتح في علامة تبويب جديدة', researchGateAria: 'ملف ResearchGate، يُفتح في علامة تبويب جديدة', githubAria: 'ملف GitHub، يُفتح في علامة تبويب جديدة', cvAria: 'السيرة الذاتية بصيغة PDF على هذا الموقع، تُفتح في علامة تبويب جديدة',
         linksAria: 'روابط أكاديمية ذات صلة', shimaAria: 'زيارة Shima Lab في علامة تبويب جديدة', manhalAria: 'زيارة موقع د. منهل الهلالي في علامة تبويب جديدة', inyeobAria: 'زيارة موقع د. Inyeob La في علامة تبويب جديدة', backTopAria: 'العودة إلى أعلى الصفحة',
         fieldAria: 'تصوّر تجريدي لحقل الفيزياء الدقيقة للسحب من مقياس قطيرات السحب إلى مقياس السحابة',
         navHome: 'الرئيسية', navResearch: 'البحث', navAbout: 'نبذة', navLinks: 'روابط', navConnect: 'تواصل',
@@ -3344,20 +3412,20 @@
         themeLegend: 'المظهر', themeSystem: 'حسب النظام', themeLight: 'فاتح', themeDark: 'داكن',
         eyebrow: 'علوم الغلاف الجوي · الفيزياء الدقيقة للسحب',
         role: 'أستاذ مساعد بتعيين خاص <span>— كلية الدراسات العليا في علوم المعلومات، جامعة هيوغو</span>',
-        intro: 'أبحث في كيف ان الاضطرابات الجوية وقطرات الماء في السحب تؤثر في بعضها البعض؛ ومن خلال استخدام طرق عددية تعتمد على حركة الجسيمات (قطرات الماء)، أحاول جعل دورات حياة الجسيمات (قطرات الماء) التي يصعب رصدها داخل السحب قابلة للتحليل والقياس الكمي.',
+        intro: "أطوّر طرائق تتبّع الجسيمات في <bdi dir=\"ltr\">SCALE-SDM</bdi> وأستخدم محاكاة الدوامات الكبيرة لدراسة دخول الهواء المحيط إلى السحب واختلاطه بها وتكوّن الهطول.",
         explore: 'استعراض الأبحاث المختارة', profile: 'عرض الصفحات الأكاديمية',
         fieldLabelA: 'حقل <bdi dir="ltr">LES</bdi>', fieldLabelB: 'تجمّع القطيرات', fieldLabelC: 'مسار لاغرانجي',
         plateTitle: 'السحب عبر المقاييس', plateText: 'من القطيرات الفائقة المفردة إلى نظم السحب المضطربة.',
-        sectionKicker: 'أعمال حالية وحديثة', sectionTitle: 'أبحاث مختارة',
+        sectionKicker: 'أعمال حالية وحديثة', sectionTitle: "منشورات مختارة",
         footerLeft: 'فيزياء السحب الحاسوبية · العلم المفتوح',
         profileKicker: 'الملف البحثي', profileTitle: 'فيزياء السحب، جسيمًا بعد جسيم.',
-        profileBody: 'يقع عملي عند تقاطع الفيزياء الدقيقة للسحب والاضطراب والعلوم الحاسوبية. أطوّر طرائق قائمة على الجسيمات ضمن نموذج <bdi dir="ltr">SCALE-SDM</bdi>، وأستخدم محاكاة عالية الاستبانة لفهم دخول الهواء المحيط إلى السحب واختلاطه بها <bdi dir="ltr">(entrainment–mixing)</bdi>، وبداية الهطول، ودورة الحياة لكل جسيم من جسيمات السحب والهطول.',
+        profileBody: "في طريقة القطيرة الفائقة، تمثل كل قطيرة فائقة جسيمًا حسابيًا يمثّل العديد من الجسيمات الحقيقية. أجمع بين تطوير طرائق <bdi dir=\"ltr\">SCALE-SDM</bdi> وسجلات الجسيمات المختارة ومحاكاة الدوامات الكبيرة لدراسة الفيزياء الدقيقة للسحب والاضطراب.",
         interest1: 'الفيزياء الدقيقة للسحب بنهج جسيمي لاغرانجي',
         interest1Detail: 'تطوير طريقة القطيرة الفائقة <bdi dir="ltr">(Super-Droplet Method, SDM)</bdi>، ودراسة التقارب العددي، وتمثيل الفيزياء الدقيقة للسحب بالمعلمات.',
         interest2: 'تفاعلات الاضطراب والفيزياء الدقيقة',
         interest2Detail: 'محاكاة الدوامات الكبيرة <bdi dir="ltr">(LES)</bdi> والمحاكاة العددية المباشرة <bdi dir="ltr">(DNS)</bdi> لدراسة دخول الهواء المحيط إلى السحب واختلاطه بها، وبداية الهطول.',
         interest3: 'التتبّع اللاغرانجي للجسيمات',
-        interest3Detail: 'التتبّع الأمامي والخلفي و<bdi dir="ltr">Two-Pass Hybrid Tracking (TPHT)</bdi> لإعادة بناء سجلات جسيمات السحب المختارة في <bdi dir="ltr">SCALE-SDM</bdi>.',
+        interest3Detail: "التتبّع الأمامي والخلفي وطريقة <bdi dir=\"ltr\">Two-Pass Hybrid Tracking (TPHT)</bdi> لإعادة بناء السجلات المحفوظة للقطيرات الفائقة المختارة في <bdi dir=\"ltr\">SCALE-SDM</bdi>.",
         interest4: 'محاكاة السحب القابلة للتوسع',
         interest4Detail: 'حوسبة عالية الأداء باستخدام <bdi dir="ltr">SCALE-SDM</bdi> و<bdi dir="ltr">MPI</bdi> و<bdi dir="ltr">OpenMP</bdi> و<bdi dir="ltr">Fortran</bdi> و<bdi dir="ltr">Python</bdi>.',
         pathKicker: 'المسار الأكاديمي', pathTitle: 'المناصب الأكاديمية والتعليم',
@@ -3381,9 +3449,13 @@
         eggInstruction: 'اضغط على مفتاح Escape أو زر الإغلاق للعودة إلى الصفحة.',
         eggImageAlt: 'رسم فكاهي لشخصية تؤدي التحية أسفل عبارة «الولاء التام لـ ChatGPT»، وعلى قبعتها شعار ChatGPT.', backTop: 'إلى الأعلى',
         stationLink: "المحطة المستحيلة · من إبداع ChatGPT", stationLinkAria: "فتح المحطة المستحيلة، تجربة إبداعية من ChatGPT، في علامة تبويب جديدة",
-        offlineLabel: 'الملف الأكاديمي · آخر تحديث في أكتوبر 2026'
+        offlineLabel: "الملف الأكاديمي · آخر تحديث في ديسمبر 2026"
       }
     };
+
+    for (const [lang, content] of Object.entries(window.researchUpdatesCopy || {})) {
+      if (translations[lang]) Object.assign(translations[lang], content);
+    }
 
     const languageMeta = {
       en: { lang: 'en', dir: 'ltr', short: 'EN' },
@@ -3451,6 +3523,12 @@
           if (value !== undefined) node.setAttribute('alt', value);
         });
         document.title = translations[lang].pageTitle;
+        const description = translations[lang].metaDescription;
+        if (description) {
+          document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+          document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+        }
+        document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
         if (currentLanguage) currentLanguage.textContent = meta.short;
         buttons.forEach((item) => {
           const active = item.dataset.lang === lang;
@@ -3458,6 +3536,7 @@
           item.setAttribute('aria-pressed', String(active));
         });
         document.body.classList.remove('switching');
+        document.dispatchEvent(new CustomEvent('site:languagechange', { detail: { lang } }));
       };
 
       if (animate && !prefersReducedMotion()) {
@@ -3471,8 +3550,7 @@
         try { window.localStorage.setItem('chongzhi-yin-language', lang); } catch (error) { /* file privacy mode */ }
         try {
           const url = new URL(window.location.href);
-          if (lang === 'en') url.searchParams.delete('lang');
-          else url.searchParams.set('lang', lang);
+          url.searchParams.set('lang', lang);
           window.history.replaceState(null, '', url.href);
         } catch (error) { /* some browsers restrict file URL history */ }
       }

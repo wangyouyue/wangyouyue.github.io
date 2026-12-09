@@ -1,0 +1,767 @@
+/* Research additions. Load after the original inline styles.
+   Reuse the existing theme and glass variables; keep reading surfaces quiet. */
+
+:root {
+  --research-radius: 1.125rem;
+}
+
+/* Classic scrollbars can leave less than 320px of usable viewport width. */
+body {
+  min-width: 0;
+}
+
+#featured,
+#activity {
+  scroll-margin-top: var(--header-offset);
+}
+
+:is(#featured, #activity):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .625rem;
+  margin-block-start: 1.5rem;
+}
+
+.action-link,
+.resource-links :is(a, button),
+.paper-actions :is(a, button),
+.citation-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: .625rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--ink);
+  background: var(--surface-raised);
+  font: 650 .875rem/1.4 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-link.is-primary {
+  border-color: var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.resource-links,
+.paper-actions,
+.citation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .5rem;
+}
+
+.resource-links {
+  margin-block-start: 1.5rem;
+}
+
+.action-link:focus-visible,
+.resource-links :is(a, button):focus-visible,
+.paper-actions :is(a, button):focus-visible,
+.citation-actions :is(a, button):focus-visible,
+.citation-close:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .action-link:not(.is-primary):hover,
+  .resource-links :is(a, button):hover,
+  .paper-actions :is(a, button):hover,
+  .citation-actions :is(a, button):hover {
+    border-color: var(--ink-soft);
+    background: var(--surface-strong);
+  }
+
+  .action-link.is-primary:hover {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 1px var(--focus);
+  }
+}
+
+.featured-study {
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.study-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.study-copy,
+.study-media,
+.activity-column {
+  min-inline-size: 0;
+}
+
+.study-copy h2 {
+  max-inline-size: 19ch;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.study-lead {
+  max-inline-size: 62ch;
+  margin-block: 1.25rem 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.study-steps {
+  display: grid;
+  gap: 0;
+  margin-block: 1.5rem 0;
+  border-block-start: 1px solid var(--line);
+}
+
+.study-steps > div {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.study-steps dt {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.study-steps dd {
+  margin: .375rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.study-media {
+  margin: 0;
+}
+
+.study-media video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 5 / 3;
+  max-block-size: min(65vh, 38rem);
+  border: 1px solid var(--line);
+  border-radius: var(--research-radius);
+  background: #101b22;
+  object-fit: contain;
+}
+
+.study-media video:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.study-media figcaption {
+  margin-block-start: 1rem;
+  color: var(--ink-soft);
+  font-size: .875rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.study-media figcaption p {
+  margin-block: .5rem 0;
+}
+
+.study-media figcaption a,
+.data-note a,
+.activity-list a:not(.resource-button) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-light);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+.data-note {
+  margin-block: 1rem 0;
+  color: var(--ink-soft);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+
+.data-note > span {
+  display: block;
+  margin-block-start: .5rem;
+}
+
+.cv-updated {
+  margin-block: .625rem 0;
+  color: var(--ink-soft);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+
+.research-card .paper-actions {
+  margin-block-start: 1.125rem;
+}
+
+.paper-actions :is(a, button) {
+  padding-inline: .875rem;
+}
+
+.activity-section {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.activity-column h2 {
+  font-size: clamp(1.875rem, 2.6vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.activity-column h3 {
+  margin-block: 2rem .75rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.activity-column > p {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.activity-list {
+  padding: 0;
+  margin-block: 1.5rem 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+
+.activity-list > li {
+  display: grid;
+  grid-template-columns: minmax(6.75rem, .27fr) minmax(0, 1fr);
+  gap: .5rem 1rem;
+  padding-block: 1.25rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.activity-list time {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  color: var(--ink-soft);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-list > li > :not(time) {
+  grid-column: 2;
+  min-inline-size: 0;
+}
+
+.activity-list p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.activity-list strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.activity-list > li > a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-block: .375rem;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* The citation stays selectable and readable, including long DOI strings. */
+.citation-dialog {
+  position: fixed;
+  inline-size: min(46rem, calc(100% - 2rem));
+  max-inline-size: none;
+  max-block-size: calc(100vh - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--research-radius);
+  color: var(--ink);
+  background: var(--surface-strong);
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .25);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.citation-dialog::backdrop {
+  background: rgba(5, 15, 23, .62);
+}
+
+.citation-dialog h2 {
+  margin-block: .25rem 1rem;
+  padding-inline-end: 4.5rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.citation-dialog > p {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.citation-close {
+  position: absolute;
+  inset-block-start: .75rem;
+  inset-inline-end: .75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .625rem;
+  color: var(--ink);
+  background: var(--surface-raised);
+  font-size: .875rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.citation-dialog pre {
+  padding: 1rem;
+  margin-block: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--ink);
+  background: var(--mist);
+  font: .875rem/1.7 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+.citation-dialog code {
+  font: inherit;
+}
+
+.citation-dialog .citation-status {
+  min-block-size: 1.5em;
+  margin-block: .875rem 0;
+  font-size: .875rem;
+}
+
+/* Readable labels and touch targets in the existing design. */
+.intro,
+.body-copy,
+.timeline .detail,
+.honors-list p {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.interest-copy small {
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+
+.card-authors,
+.card-topic,
+.timeline time,
+.timeline .place,
+.honors-list time,
+.footer-note,
+.offline-note {
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.card-topic {
+  letter-spacing: .035em;
+}
+
+.research-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.section-kicker,
+.card-meta {
+  font-size: .8125rem;
+  letter-spacing: .1em;
+}
+
+.nav-links {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: .875rem;
+  letter-spacing: .01em;
+}
+
+.nav-links a {
+  flex: 0 0 auto;
+  min-block-size: 2.75rem;
+  padding-inline: .75rem;
+}
+
+.profile-button {
+  min-block-size: 2.75rem;
+  font-size: .875rem;
+}
+
+.profile-dock {
+  margin-block-start: 1rem;
+}
+
+.theme-switcher label {
+  flex: 0 0 2.75rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.theme-tooltip {
+  font-size: .8125rem;
+  line-height: 1.3;
+}
+
+.language-trigger {
+  min-inline-size: 4.25rem;
+  min-block-size: 3.25rem;
+}
+
+.current-language,
+.language-panel button {
+  font-size: .875rem;
+}
+
+.language-panel button small {
+  font-size: .8125rem;
+}
+
+.monogram-button {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.identity-copy span {
+  font-size: .75rem;
+  letter-spacing: .06em;
+}
+
+@media (max-width: 1320px) {
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem 1rem;
+  }
+
+  .header-tools {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    inline-size: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-light) transparent;
+    scroll-padding-inline: .5rem;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: block;
+    height: 4px;
+  }
+
+  .nav-links::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--line-light);
+  }
+}
+
+@media (max-width: 1000px) {
+  .study-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .study-copy h2 {
+    max-inline-size: 28ch;
+  }
+
+  .study-media {
+    max-inline-size: 52rem;
+  }
+
+  .activity-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+}
+
+@media (max-width: 680px) {
+  header {
+    padding-block: .5rem;
+  }
+
+  .nav {
+    grid-template-columns: minmax(2.75rem, 1fr) auto;
+    gap: .5rem .625rem;
+  }
+
+  .identity {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .header-tools {
+    grid-column: 2;
+    grid-row: 1;
+    inline-size: auto;
+    width: auto;
+    justify-self: end;
+    justify-content: flex-end;
+    gap: .375rem;
+  }
+
+  .nav-links {
+    grid-row: 2;
+    margin: 0;
+    padding: .25rem;
+  }
+
+  .nav-links a {
+    min-block-size: 2.75rem;
+    padding-inline: .75rem;
+  }
+
+  .theme-switcher {
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .theme-switcher label {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .language-trigger {
+    min-inline-size: 4rem;
+    min-block-size: 3.25rem;
+    padding-inline: .625rem;
+  }
+
+  .hero {
+    padding-block: 2.5rem 1.75rem;
+    gap: 1.5rem;
+  }
+
+  .hero-copy {
+    padding-inline-start: 0;
+  }
+
+  .primary-actions {
+    gap: .5rem;
+  }
+
+  .primary-actions .action-link {
+    flex: 1 1 auto;
+  }
+
+  .primary-actions .is-primary {
+    flex-basis: 100%;
+  }
+
+  .profile-button {
+    min-inline-size: 0;
+    padding-inline: .625rem;
+  }
+
+  .hilbert-quote {
+    margin-block-start: 1.5rem;
+  }
+
+  .atmosphere {
+    block-size: 16rem;
+    height: 16rem;
+    min-block-size: 0;
+    margin-inline: 0;
+  }
+
+  .atmosphere .halo {
+    inline-size: 15rem;
+    block-size: 15rem;
+    width: 15rem;
+    height: 15rem;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    transform-origin: center;
+  }
+
+  .atmosphere .contour {
+    left: auto;
+    right: auto;
+  }
+
+  .atmosphere .c1 { width: 62%; height: 42%; inset-inline-end: 19%; top: 17%; }
+  .atmosphere .c2 { width: 50%; height: 32%; inset-inline-end: 25%; top: 22%; }
+  .atmosphere .c3 { width: 39%; height: 23%; inset-inline-end: 30%; top: 27%; }
+  .atmosphere .c4 { width: 26%; height: 15%; inset-inline-end: 36%; top: 31%; }
+
+  .atmosphere .field-label {
+    font-size: .6875rem;
+    letter-spacing: .06em;
+  }
+
+  .atmosphere .label-a {
+    left: auto;
+    right: auto;
+    inset-inline-start: 2%;
+    top: 1rem;
+  }
+
+  .atmosphere .label-b {
+    left: auto;
+    right: auto;
+    inset-inline-end: 0;
+    top: 5rem;
+  }
+
+  .atmosphere .label-c {
+    left: auto;
+    right: auto;
+    inset-inline-start: 2%;
+    bottom: 7rem;
+  }
+
+  .atmosphere .plate-note {
+    inline-size: min(18rem, 90%);
+    width: min(18rem, 90%);
+    bottom: 0;
+    padding: .75rem .875rem;
+  }
+
+  .plate-note strong {
+    font-size: 1rem;
+  }
+
+  .plate-note p {
+    font-size: .875rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  .featured-study,
+  .activity-section {
+    padding-block: 2.5rem;
+  }
+
+  .study-copy h2 {
+    font-size: 2rem;
+  }
+
+  .study-media video {
+    border-radius: .75rem;
+  }
+
+  .resource-links :is(a, button) {
+    flex: 1 1 calc(50% - .5rem);
+  }
+
+  .activity-list > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+  }
+
+  .activity-list time {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .activity-list > li > :not(time) {
+    grid-column: 1;
+  }
+
+  .citation-dialog {
+    inline-size: calc(100% - 1.5rem);
+    padding: 1.25rem;
+  }
+
+  .citation-actions :is(a, button) {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-link,
+  .resource-links :is(a, button),
+  .paper-actions :is(a, button),
+  .citation-actions :is(a, button) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .action-link,
+  .resource-links :is(a, button),
+  .paper-actions :is(a, button),
+  .citation-actions :is(a, button),
+  .citation-close,
+  .citation-dialog,
+  .citation-dialog pre,
+  .study-media video {
+    color: CanvasText;
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .action-link.is-primary {
+    color: HighlightText;
+    border-color: Highlight;
+    background: Highlight;
+  }
+}

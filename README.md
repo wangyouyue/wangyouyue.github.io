@@ -6,4 +6,14 @@ The website is a self-contained, responsive HTML page with English, Simplified C
 
 ## Publishing
 
-GitHub Pages serves the files in the `main` branch root. Future updates normally require replacing `index.html`; visual and media changes may also update `assets/`, `cloud-background.png`, or `og.png`. Update the accurate `<lastmod>` value in `sitemap.xml` when the canonical page changes materially.
+GitHub Pages serves the files in the `main` branch root. Update `index.html` and the relevant files in `assets/` together. Update the accurate `<lastmod>` value in `sitemap.xml` when the canonical page changes materially.
+
+## Research content
+
+- `assets/research-copy.js` contains the research additions in all six languages; keep its key sets aligned.
+- `assets/research-updates.css` extends the original layout and appearance controls.
+- `assets/research-tools.js` reads the three published-paper entries under `assets/citations/` for the copy/download dialog.
+- The TPHT video streams from the published Zenodo record after playback starts. The local poster and its attribution are documented in `assets/RESEARCH_MEDIA.md`.
+- The CV retains its own October 2026 update date; the page's December 2026 date refers to the website.
+
+The ChatGPT Sites project contains a matching copy under `web/`. Both destinations were synchronized for this update. Future changes require updating and deploying both copies; no automatic synchronization is configured.
