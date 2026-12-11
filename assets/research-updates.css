@@ -255,6 +255,58 @@ body {
   line-height: 1.75;
 }
 
+.meeting-talk {
+  margin-block-start: 1.5rem;
+  padding-block: 1.25rem 1.5rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.meeting-talk:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: .4rem;
+}
+
+.meeting-talk p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+
+.meeting-talk .talk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.talk-meta bdi {
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+
+.meeting-talk h3 {
+  margin-block: .7rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.meeting-talk h3 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+
+.meeting-talk .talk-authors { color: var(--ink); }
+.meeting-talk .talk-date { font-size: .875rem; }
+.meeting-talk .talk-summary { margin-block-start: .75rem; font-size: 1rem; }
+.meeting-talk .resource-links { margin-block-start: 1rem; }
+.activity-column .tutorial-heading { margin-block-start: 1.5rem; }
+
 .activity-list {
   padding: 0;
   margin-block: 1.5rem 0;

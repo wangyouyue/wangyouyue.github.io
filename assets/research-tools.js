@@ -6,9 +6,12 @@
   const download = document.getElementById('download-citation');
   const copy = document.getElementById('copy-citation');
   const status = document.getElementById('citation-status');
+  const heading = dialog?.querySelector('#citation-title');
+  const hint = dialog?.querySelector('.citation-hint');
   if (!dialog || !code || !title || !download || !copy || !status) return;
 
   const papers = {
+    agu26: { file: 'assets/citations/yin2026agu.bib', type: 'misc', reference: 'AGU26 · A43B-04', title: document.getElementById('agu26-title')?.textContent.trim() },
     tpht: { file: 'assets/citations/yin2026tpht.bib', doi: '10.5194/gmd-19-9993-2026', title: 'A Lagrangian particle tracking framework for the super-droplet method in SCALE-SDM 5.2.6-2.3.1: implementation and computational evaluation' },
     entrainment: { file: 'assets/citations/yin2026entrainment.bib', doi: '10.1007/s00376-025-5043-z', title: 'Resolving Entrainment–Mixing in Marine Stratocumulus: The Role of LES Grid Resolution and Super-Droplet Number' },
     convergence: { file: 'assets/citations/yin2024convergence.bib', doi: '10.5194/gmd-17-5167-2024', title: 'Simulation of marine stratocumulus using the super-droplet method: numerical convergence and comparison to a double-moment bulk scheme using SCALE-SDM 5.2.6-2.3.1' }
@@ -21,6 +24,12 @@
     return window.researchUpdatesCopy?.[lang]?.[key] || window.researchUpdatesCopy?.en?.[key] || '';
   };
 
+  function updateDialogLabels() {
+    const conference = activeTrigger?.dataset.citation === 'agu26';
+    if (heading) heading.textContent = message(conference ? 'aguCitationTitle' : 'citationTitle');
+    if (hint) hint.textContent = message(conference ? 'aguCitationHint' : 'citationHint');
+  }
+
   document.querySelectorAll('[data-citation]').forEach((button) => {
     const paper = papers[button.dataset.citation];
     if (!paper) return;
@@ -28,7 +37,8 @@
       activeTrigger = button;
       const request = ++requestNumber;
       title.textContent = paper.title;
-      code.textContent = `DOI: ${paper.doi}`;
+      updateDialogLabels();
+      code.textContent = paper.reference || `DOI: ${paper.doi}`;
       download.href = paper.file;
       copy.disabled = true;
       status.textContent = '';
@@ -39,7 +49,8 @@
           const response = await fetch(paper.file);
           if (!response.ok) throw new Error('Citation unavailable');
           text = await response.text();
-          if (!/^@article\s*\{/i.test(text.trim())) throw new Error('Invalid citation');
+          const entry = text.trim().match(/^@(article|misc)\s*\{/i);
+          if (entry?.[1].toLowerCase() !== (paper.type || 'article')) throw new Error('Invalid citation');
           cache.set(paper.file, text);
         }
         if (request !== requestNumber || !dialog.open) return;
@@ -71,5 +82,8 @@
     status.textContent = '';
     activeTrigger?.focus();
   });
-  document.addEventListener('site:languagechange', () => { status.textContent = ''; });
+  document.addEventListener('site:languagechange', () => {
+    status.textContent = '';
+    if (dialog.open) updateDialogLabels();
+  });
 })();

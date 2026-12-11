@@ -12,7 +12,8 @@ GitHub Pages serves the files in the `main` branch root. Update `index.html` and
 
 - `assets/research-copy.js` contains the research additions in all six languages; keep its key sets aligned.
 - `assets/research-updates.css` extends the original layout and appearance controls.
-- `assets/research-tools.js` reads the three published-paper entries under `assets/citations/` for the copy/download dialog.
+- `assets/research-tools.js` reads three journal articles and the AGU26 conference abstract under `assets/citations/` for the copy/download dialog.
+- The AGU26 entry at `#agu26` uses the meeting's local date, the [official abstract](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2096914) and the [A43B program](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/284928#isCurrent).
 - The TPHT video streams from the published Zenodo record after playback starts. The local poster and its attribution are documented in `assets/RESEARCH_MEDIA.md`.
 - The CV retains its own October 2026 update date; the page's December 2026 date refers to the website.
 
