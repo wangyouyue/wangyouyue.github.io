@@ -15,6 +15,6 @@ GitHub Pages serves the files in the `main` branch root. Update `index.html` and
 - `assets/research-tools.js` reads three journal articles and the AGU26 conference abstract under `assets/citations/` for the copy/download dialog.
 - The AGU26 entry at `#agu26` uses the meeting's local date, the [official abstract](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2096914) and the [A43B program](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/284928#isCurrent).
 - The TPHT video streams from the published Zenodo record after playback starts. The local poster and its attribution are documented in `assets/RESEARCH_MEDIA.md`.
-- The CV retains its own October 2026 update date; the page's December 2026 date refers to the website.
+- The public CV was updated on 11 December 2026.
 
 The ChatGPT Sites project contains a matching copy under `web/`. Both destinations were synchronized for this update. Future changes require updating and deploying both copies; no automatic synchronization is configured.
