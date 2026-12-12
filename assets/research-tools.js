@@ -11,11 +11,13 @@
   if (!dialog || !code || !title || !download || !copy || !status) return;
 
   const papers = {
+    software: { file: 'assets/citations/yin2026software.bib', doi: '10.5281/zenodo.20659293', type: 'misc', title: 'SCALE-SDM super-droplet tracking suite with forward/backward tracking and TPHT' },
     agu26: { file: 'assets/citations/yin2026agu.bib', type: 'misc', reference: 'AGU26 · A43B-04', title: document.getElementById('agu26-title')?.textContent.trim() },
     tpht: { file: 'assets/citations/yin2026tpht.bib', doi: '10.5194/gmd-19-9993-2026', title: 'A Lagrangian particle tracking framework for the super-droplet method in SCALE-SDM 5.2.6-2.3.1: implementation and computational evaluation' },
     entrainment: { file: 'assets/citations/yin2026entrainment.bib', doi: '10.1007/s00376-025-5043-z', title: 'Resolving Entrainment–Mixing in Marine Stratocumulus: The Role of LES Grid Resolution and Super-Droplet Number' },
     convergence: { file: 'assets/citations/yin2024convergence.bib', doi: '10.5194/gmd-17-5167-2024', title: 'Simulation of marine stratocumulus using the super-droplet method: numerical convergence and comparison to a double-moment bulk scheme using SCALE-SDM 5.2.6-2.3.1' }
   };
+  const root = new URL('../', document.currentScript.src);
   const cache = new Map();
   let activeTrigger = null;
   let requestNumber = 0;
@@ -26,6 +28,11 @@
 
   function updateDialogLabels() {
     const conference = activeTrigger?.dataset.citation === 'agu26';
+    if (activeTrigger?.dataset.citation === 'software') {
+      heading.textContent = message('softwareCitationTitle');
+      hint.textContent = message('softwareCitationHint');
+      return;
+    }
     if (heading) heading.textContent = message(conference ? 'aguCitationTitle' : 'citationTitle');
     if (hint) hint.textContent = message(conference ? 'aguCitationHint' : 'citationHint');
   }
@@ -39,14 +46,14 @@
       title.textContent = paper.title;
       updateDialogLabels();
       code.textContent = paper.reference || `DOI: ${paper.doi}`;
-      download.href = paper.file;
+      download.href = new URL(paper.file, root).href;
       copy.disabled = true;
       status.textContent = '';
       dialog.showModal();
       try {
         let text = cache.get(paper.file);
         if (!text) {
-          const response = await fetch(paper.file);
+          const response = await fetch(new URL(paper.file, root));
           if (!response.ok) throw new Error('Citation unavailable');
           text = await response.text();
           const entry = text.trim().match(/^@(article|misc)\s*\{/i);

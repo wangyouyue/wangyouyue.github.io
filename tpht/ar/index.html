@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme-mode="system" data-language="ar" data-locale="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="كيف ينمو الجسيم أثناء حركته داخل السحابة؟ تتبّع تطوّر قطيرة فائقة مختارة في المحاكاة، إطارًا بإطار.">
+  <meta property="og:title" content="TPHT · نتتبّع قطيرة فائقة — Chongzhi Yin">
+  <meta property="og:description" content="كيف ينمو الجسيم أثناء حركته داخل السحابة؟ تتبّع تطوّر قطيرة فائقة مختارة في المحاكاة، إطارًا بإطار.">
+  <meta property="og:url" content="https://yinchongzhi.github.io/tpht/ar/">
+  <meta property="og:image" content="https://yinchongzhi.github.io/assets/tpht-poster.jpg">
+  <link rel="canonical" href="https://yinchongzhi.github.io/tpht/ar/">
+  <link rel="alternate" hreflang="en" href="https://yinchongzhi.github.io/tpht/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yinchongzhi.github.io/tpht/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://yinchongzhi.github.io/tpht/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://yinchongzhi.github.io/tpht/ja/">
+  <link rel="alternate" hreflang="ko" href="https://yinchongzhi.github.io/tpht/ko/">
+  <link rel="alternate" hreflang="ar" href="https://yinchongzhi.github.io/tpht/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://yinchongzhi.github.io/tpht/">
+  <title>TPHT · نتتبّع قطيرة فائقة — Chongzhi Yin</title>
+  <script src="../../assets/preferences.js"></script>
+  <link rel="stylesheet" href="../../assets/tpht/reader.css">
+</head>
+<body>
+  <header>
+    <a class="home" data-profile href="../../ar/"><span class="monogram">CY</span><span data-copy="back">الصفحة الأكاديمية</span></a>
+    <select id="language" data-copy-aria="languageTriggerAria" aria-label="اختيار اللغة">
+      <option lang="en" value="en">English</option>
+      <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+      <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+      <option lang="ja" value="ja">日本語</option>
+      <option lang="ko" value="ko">한국어</option>
+      <option lang="ar" value="ar">العربية</option>
+    </select>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="kicker" dir="ltr">SCALE-SDM &nbsp; / &nbsp; Two-Pass Hybrid Tracking</p>
+        <h1 data-copy="title">نتتبّع قطيرة فائقة</h1>
+        <p data-copy="lead">كيف ينمو الجسيم أثناء حركته داخل السحابة؟ تتبّع تطوّر قطيرة فائقة مختارة في المحاكاة، إطارًا بإطار.</p>
+      </div>
+      <div class="segmented" id="cases">
+        <button type="button" data-case="warm" data-copy="warm" aria-pressed="true">سحابة دافئة</button>
+        <button type="button" data-case="cold" data-copy="cold" aria-pressed="false">سحابة مختلطة الطور</button>
+      </div>
+    </div>
+    <section aria-labelledby="case-title">
+      <div class="case-head">
+        <h2 id="case-title" data-copy="warmTitle">سحب ركامية طبقية بحرية · DYCOMS-II RF02</h2>
+        <div class="targets">
+          <span data-copy="target">الجسيم المستهدف</span>
+          <div class="segmented" dir="ltr" id="panels">
+            <button type="button" data-target="a" aria-pressed="true">5a</button>
+            <button type="button" data-target="b" aria-pressed="false">5b</button>
+            <button type="button" data-target="c" aria-pressed="false">5c</button>
+          </div>
+          <bdi id="ice-id" hidden>168 · 658038</bdi>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="film">
+          <div class="screen">
+            <video id="movie" playsinline muted preload="metadata" aria-labelledby="case-title" aria-describedby="explanation"></video>
+            <p role="status" id="status" hidden></p>
+          </div>
+          <div class="playback">
+            <button type="button" id="play" data-copy-aria="play" aria-label="تشغيل">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2L18 10L5 18Z"/></svg>
+            </button>
+            <button type="button" id="prev" data-copy-aria="prev" aria-label="الإطار السابق">−</button>
+            <input type="range" id="time" min="0" max="420" step="1" value="0" dir="ltr" data-copy-aria="time" aria-label="زمن المحاكاة">
+            <button type="button" id="next" data-copy-aria="next" aria-label="الإطار التالي">+</button>
+            <output id="stamp" for="time" dir="ltr">0:00</output>
+          </div>
+          <p id="explanation" data-copy="warmText">يعرض الفيديو مسارات القطيرات الفائقة الثلاث معًا. اختر إحدى لوحات الشكل 5 من البحث لتتبّع تطوّر القطيرة المقابلة لها في الرسمين البيانيين. يمثّل كل إطار من الفيديو 10 ثوانٍ من زمن المحاكاة.</p>
+        </div>
+        <div class="measurements">
+          <div class="readings">
+            <div><span data-copy="time">زمن المحاكاة</span><strong dir="ltr" id="now"></strong></div>
+            <div><span data-copy="phase">الطور</span><strong id="phase"></strong></div>
+            <div><span data-copy="events">العدد التراكمي لسجلّات الأحداث</span><strong id="count"></strong></div>
+          </div>
+          <figure>
+            <figcaption><span data-copy="height">الارتفاع</span><strong id="z" dir="ltr"></strong></figcaption>
+            <svg role="img" id="height" class="chart" dir="ltr" data-copy-aria="height" aria-label="الارتفاع"></svg>
+          </figure>
+          <figure>
+            <figcaption><span id="radius-label" data-copy="radius">نصف القطر</span><strong id="r" dir="ltr"></strong></figcaption>
+            <svg role="img" id="radius" class="chart" dir="ltr" data-copy-aria="radius" aria-label="نصف القطر"></svg>
+          </figure>
+          <div class="counts">
+            <span><i data-copy="coal">اندماج القطيرات</i> <b id="coal"></b></span>
+            <span hidden><i data-copy="rime">تجمّد القطيرات على الجليد</i> <b id="rime"></b></span>
+            <span hidden><i data-copy="agg">تجمّع جسيمات الجليد</i> <b id="agg"></b></span>
+          </div>
+        </div>
+      </div>
+      <div class="event-list">
+        <h3 data-copy="interval">فترات سُجّلت فيها تصادمات</h3>
+        <p data-copy="hint">حرّك شريط الزمن أو اختر نقطة على أحد الرسمين البيانيين. للانتقال إلى آخر إطار من فترة سُجّلت فيها تصادمات، اختر تلك الفترة.</p>
+        <div class="intervals" dir="ltr"></div>
+      </div>
+    </section>
+    <section id="figures" hidden>
+      <figure>
+        <button type="button" data-zoom="atlas" data-copy-aria="atlas" aria-label="المسار وخصائص الجسيم"><img loading="lazy" data-copy-alt="atlas" alt="المسار وخصائص الجسيم"></button>
+        <figcaption><span data-copy="atlas">المسار وخصائص الجسيم</span><span data-copy="expand">تكبير</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-zoom="flow" data-copy-aria="flow" aria-label="أطراف التصادم المباشر"><img loading="lazy" data-copy-alt="flow" alt="أطراف التصادم المباشر"></button>
+        <figcaption><span data-copy="flow">أطراف التصادم المباشر</span><span data-copy="expand">تكبير</span></figcaption>
+        <p data-copy="flowNote">يشير عرض كل شريط إلى عدد التصادمات الثنائية التي يمثّلها النموذج، ولا يعبّر عن الكتلة المنقولة. تفتقر معظم السجلّات إلى معرّفات الجسيمات التي اصطدمت بالجسيم المتتبَّع. يقتصر الرسم على جيل واحد.</p>
+      </figure>
+    </section>
+    <footer>
+      <h3 data-copy="sources">المصادر وكيفية قراءة الرسوم</h3>
+      <p id="note" data-copy="warmNote">يعرض كل إطار عدد التصادمات المسجّلة حتى تلك اللحظة على امتداد سلسلة التتبّع المختارة. ولا تعبّر هذه الأعداد عن عدد القطيرات الحقيقية.</p>
+      <div class="resources" id="warm-source">
+        <a href="https://gmd.copernicus.org/articles/19/9993/2026/#Ch1.F5" data-copy="paper">البحث · الشكل 5</a>
+        <a href="https://doi.org/10.5281/zenodo.20658816" data-copy="video">الفيديو الأصلي</a>
+        <bdi dir="ltr">Yin, Shima &amp; Lu (2026) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></bdi>
+      </div>
+      <div class="resources" id="cold-source" hidden>
+        <a href="https://drive.google.com/drive/folders/1WosdVnEx8vFrgwaVpu02dbsFJZV-sc67" data-copy="archive">الحالة المرجعية</a>
+        <a href="../../assets/tpht/cold.mp4" data-copy="video">الفيديو الأصلي</a>
+        <bdi dir="ltr">© Chongzhi Yin · 2026</bdi>
+      </div>
+    </footer>
+  </main>
+  <dialog>
+    <form method="dialog"><button type="submit" data-copy="close">إغلاق</button></form>
+    <a target="_blank" rel="noopener"><img alt=""></a>
+  </dialog>
+  <script src="../../assets/tpht/copy.js"></script>
+  <script src="../../assets/tpht/series.js"></script>
+  <script src="../../assets/tpht/reader.js"></script>
+</body>
+</html>

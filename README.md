@@ -2,19 +2,19 @@
 
 Static source for <https://yinchongzhi.github.io/>.
 
-The website is a self-contained, responsive HTML page with English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Arabic content. It includes selected publications, research interests, academic experience, honors, public researcher profiles, a public CV link, institutional contact information, system-aware appearance modes, and accessible navigation. Search-engine discovery is supported by canonical metadata, `ProfilePage` structured data, `robots.txt`, and `sitemap.xml`.
+The static homepage and the TPHT explorer are available in English, Simplified Chinese, Traditional Chinese, Japanese, Korean and Arabic. Both root pages follow the visitor's language preference and accept legacy `?lang=` links. Each language also has a stable, pre-rendered URL; for example, `/ja/` and `/tpht/ja/`. Links to the explorer can select a target with `#5a`, `#5b`, `#5c` or `#cold`.
 
 ## Publishing
 
-GitHub Pages serves the files in the `main` branch root. Update `index.html` and the relevant files in `assets/` together. Update the accurate `<lastmod>` value in `sitemap.xml` when the canonical page changes materially.
+GitHub Pages serves the files in the `main` branch root. Edit the two root templates (`index.html`, `tpht/index.html`) and their dictionaries, then run `node scripts/build-pages.mjs` to refresh all HTML, reciprocal language links, canonical metadata and the sitemap. Do not edit generated language subdirectories. Keep the profile modification timestamp and the generator's sitemap dates accurate when publishing changes. Check all language versions via HTTP before publishing.
 
 ## Research content
 
-- `assets/research-copy.js` contains the research additions in all six languages; keep its key sets aligned.
+- `assets/research-copy.js` and `assets/tpht/copy.js` are the two dictionaries. Keep their respective language key sets aligned. Localized leaf elements use `data-copy`; avoid nesting elements of the same type inside them.
 - `assets/research-updates.css` extends the original layout and appearance controls.
-- `assets/research-tools.js` reads three journal articles and the AGU26 conference abstract under `assets/citations/` for the copy/download dialog.
+- `assets/research-tools.js` reads three journal articles, the archived software and the AGU26 conference abstract under `assets/citations/` for the copy/download dialog.
 - The AGU26 entry at `#agu26` uses the meeting's local date, the [official abstract](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2096914) and the [A43B program](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/284928#isCurrent).
-- The TPHT video streams from the published Zenodo record after playback starts. The local poster and its attribution are documented in `assets/RESEARCH_MEDIA.md`.
+- TPHT media and the chart data are served from this repository. Their sources and interpretation are documented in `assets/RESEARCH_MEDIA.md`.
 - The public CV includes the 11 December 2026 research update and the new GitHub and homepage links as of 12 December 2026.
 
 The ChatGPT Sites project mirrors the public site under `web/`. Synchronize the two copies manually when publishing changes.

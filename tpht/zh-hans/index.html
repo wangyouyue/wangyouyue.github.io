@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr" data-theme-mode="system" data-language="zh-Hans" data-locale="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="一颗粒子在云中运动时，是怎样长大的？选择一颗超水滴，逐帧查看它在模拟中的经历。">
+  <meta property="og:title" content="TPHT · 追踪一颗超水滴 — Chongzhi Yin">
+  <meta property="og:description" content="一颗粒子在云中运动时，是怎样长大的？选择一颗超水滴，逐帧查看它在模拟中的经历。">
+  <meta property="og:url" content="https://yinchongzhi.github.io/tpht/zh-hans/">
+  <meta property="og:image" content="https://yinchongzhi.github.io/assets/tpht-poster.jpg">
+  <link rel="canonical" href="https://yinchongzhi.github.io/tpht/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://yinchongzhi.github.io/tpht/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yinchongzhi.github.io/tpht/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://yinchongzhi.github.io/tpht/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://yinchongzhi.github.io/tpht/ja/">
+  <link rel="alternate" hreflang="ko" href="https://yinchongzhi.github.io/tpht/ko/">
+  <link rel="alternate" hreflang="ar" href="https://yinchongzhi.github.io/tpht/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://yinchongzhi.github.io/tpht/">
+  <title>TPHT · 追踪一颗超水滴 — Chongzhi Yin</title>
+  <script src="../../assets/preferences.js"></script>
+  <link rel="stylesheet" href="../../assets/tpht/reader.css">
+</head>
+<body>
+  <header>
+    <a class="home" data-profile href="../../zh-hans/"><span class="monogram">CY</span><span data-copy="back">返回个人主页</span></a>
+    <select id="language" data-copy-aria="languageTriggerAria" aria-label="选择语言">
+      <option lang="en" value="en">English</option>
+      <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+      <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+      <option lang="ja" value="ja">日本語</option>
+      <option lang="ko" value="ko">한국어</option>
+      <option lang="ar" value="ar">العربية</option>
+    </select>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="kicker" dir="ltr">SCALE-SDM &nbsp; / &nbsp; Two-Pass Hybrid Tracking</p>
+        <h1 data-copy="title">追踪一颗超水滴</h1>
+        <p data-copy="lead">一颗粒子在云中运动时，是怎样长大的？选择一颗超水滴，逐帧查看它在模拟中的经历。</p>
+      </div>
+      <div class="segmented" id="cases">
+        <button type="button" data-case="warm" data-copy="warm" aria-pressed="true">暖云</button>
+        <button type="button" data-case="cold" data-copy="cold" aria-pressed="false">冷云 · 混合相</button>
+      </div>
+    </div>
+    <section aria-labelledby="case-title">
+      <div class="case-head">
+        <h2 id="case-title" data-copy="warmTitle">海洋层积云 · DYCOMS-II RF02</h2>
+        <div class="targets">
+          <span data-copy="target">追踪对象</span>
+          <div class="segmented" dir="ltr" id="panels">
+            <button type="button" data-target="a" aria-pressed="true">5a</button>
+            <button type="button" data-target="b" aria-pressed="false">5b</button>
+            <button type="button" data-target="c" aria-pressed="false">5c</button>
+          </div>
+          <bdi id="ice-id" hidden>168 · 658038</bdi>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="film">
+          <div class="screen">
+            <video id="movie" playsinline muted preload="metadata" aria-labelledby="case-title" aria-describedby="explanation"></video>
+            <p role="status" id="status" hidden></p>
+          </div>
+          <div class="playback">
+            <button type="button" id="play" data-copy-aria="play" aria-label="播放">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2L18 10L5 18Z"/></svg>
+            </button>
+            <button type="button" id="prev" data-copy-aria="prev" aria-label="上一帧">−</button>
+            <input type="range" id="time" min="0" max="420" step="1" value="0" dir="ltr" data-copy-aria="time" aria-label="模拟时间">
+            <button type="button" id="next" data-copy-aria="next" aria-label="下一帧">+</button>
+            <output id="stamp" for="time" dir="ltr">0:00</output>
+          </div>
+          <p id="explanation" data-copy="warmText">视频同时显示三条轨迹。选择论文图 5 中的子图，就能在图表中查看对应超水滴的变化。相邻两帧相隔 10 秒模拟时间。</p>
+        </div>
+        <div class="measurements">
+          <div class="readings">
+            <div><span data-copy="time">模拟时间</span><strong dir="ltr" id="now"></strong></div>
+            <div><span data-copy="phase">相态</span><strong id="phase"></strong></div>
+            <div><span data-copy="events">累计事件记录数</span><strong id="count"></strong></div>
+          </div>
+          <figure>
+            <figcaption><span data-copy="height">高度</span><strong id="z" dir="ltr"></strong></figcaption>
+            <svg role="img" id="height" class="chart" dir="ltr" data-copy-aria="height" aria-label="高度"></svg>
+          </figure>
+          <figure>
+            <figcaption><span id="radius-label" data-copy="radius">半径</span><strong id="r" dir="ltr"></strong></figcaption>
+            <svg role="img" id="radius" class="chart" dir="ltr" data-copy-aria="radius" aria-label="半径"></svg>
+          </figure>
+          <div class="counts">
+            <span><i data-copy="coal">碰并</i> <b id="coal"></b></span>
+            <span hidden><i data-copy="rime">凇附</i> <b id="rime"></b></span>
+            <span hidden><i data-copy="agg">聚合</i> <b id="agg"></b></span>
+          </div>
+        </div>
+      </div>
+      <div class="event-list">
+        <h3 data-copy="interval">记录到碰撞的时段</h3>
+        <p data-copy="hint">拖动时间轴或点选曲线，即可查看相应时刻的粒子状态。点击下方的时间段，可跳到该时段的最后一帧。</p>
+        <div class="intervals" dir="ltr"></div>
+      </div>
+    </section>
+    <section id="figures" hidden>
+      <figure>
+        <button type="button" data-zoom="atlas" data-copy-aria="atlas" aria-label="粒子轨迹与物理量"><img loading="lazy" data-copy-alt="atlas" alt="粒子轨迹与物理量"></button>
+        <figcaption><span data-copy="atlas">粒子轨迹与物理量</span><span data-copy="expand">放大查看</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-zoom="flow" data-copy-aria="flow" aria-label="直接碰撞的粒子"><img loading="lazy" data-copy-alt="flow" alt="直接碰撞的粒子"></button>
+        <figcaption><span data-copy="flow">直接碰撞的粒子</span><span data-copy="expand">放大查看</span></figcaption>
+        <p data-copy="flowNote">流带宽度表示模型所代表的二体碰撞次数，与转移的质量无关。大部分记录没有保留碰撞对象的编号。这张图只追溯一代。</p>
+      </figure>
+    </section>
+    <footer>
+      <h3 data-copy="sources">资料来源与读图说明</h3>
+      <p id="note" data-copy="warmNote">每一帧的计数都包括截至该时刻的碰撞记录。这里统计的是所选轨迹上的碰撞记录条数，不是实际云滴的数量。</p>
+      <div class="resources" id="warm-source">
+        <a href="https://gmd.copernicus.org/articles/19/9993/2026/#Ch1.F5" data-copy="paper">论文 · 图 5</a>
+        <a href="https://doi.org/10.5281/zenodo.20658816" data-copy="video">原始视频</a>
+        <bdi dir="ltr">Yin, Shima &amp; Lu (2026) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></bdi>
+      </div>
+      <div class="resources" id="cold-source" hidden>
+        <a href="https://drive.google.com/drive/folders/1WosdVnEx8vFrgwaVpu02dbsFJZV-sc67" data-copy="archive">参考个例</a>
+        <a href="../../assets/tpht/cold.mp4" data-copy="video">原始视频</a>
+        <bdi dir="ltr">© Chongzhi Yin · 2026</bdi>
+      </div>
+    </footer>
+  </main>
+  <dialog>
+    <form method="dialog"><button type="submit" data-copy="close">关闭</button></form>
+    <a target="_blank" rel="noopener"><img alt=""></a>
+  </dialog>
+  <script src="../../assets/tpht/copy.js"></script>
+  <script src="../../assets/tpht/series.js"></script>
+  <script src="../../assets/tpht/reader.js"></script>
+</body>
+</html>

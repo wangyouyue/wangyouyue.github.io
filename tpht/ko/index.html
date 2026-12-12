@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-theme-mode="system" data-language="ko" data-locale="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="입자는 구름 속을 이동하면서 어떻게 성장할까요? 모의 과정에서 저장한 화면을 한 프레임씩 넘기며 슈퍼드롭 하나의 변화를 살펴보세요.">
+  <meta property="og:title" content="TPHT · 슈퍼드롭 하나를 따라가 보기 — Chongzhi Yin">
+  <meta property="og:description" content="입자는 구름 속을 이동하면서 어떻게 성장할까요? 모의 과정에서 저장한 화면을 한 프레임씩 넘기며 슈퍼드롭 하나의 변화를 살펴보세요.">
+  <meta property="og:url" content="https://yinchongzhi.github.io/tpht/ko/">
+  <meta property="og:image" content="https://yinchongzhi.github.io/assets/tpht-poster.jpg">
+  <link rel="canonical" href="https://yinchongzhi.github.io/tpht/ko/">
+  <link rel="alternate" hreflang="en" href="https://yinchongzhi.github.io/tpht/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yinchongzhi.github.io/tpht/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://yinchongzhi.github.io/tpht/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://yinchongzhi.github.io/tpht/ja/">
+  <link rel="alternate" hreflang="ko" href="https://yinchongzhi.github.io/tpht/ko/">
+  <link rel="alternate" hreflang="ar" href="https://yinchongzhi.github.io/tpht/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://yinchongzhi.github.io/tpht/">
+  <title>TPHT · 슈퍼드롭 하나를 따라가 보기 — Chongzhi Yin</title>
+  <script src="../../assets/preferences.js"></script>
+  <link rel="stylesheet" href="../../assets/tpht/reader.css">
+</head>
+<body>
+  <header>
+    <a class="home" data-profile href="../../ko/"><span class="monogram">CY</span><span data-copy="back">연구자 프로필</span></a>
+    <select id="language" data-copy-aria="languageTriggerAria" aria-label="언어 선택">
+      <option lang="en" value="en">English</option>
+      <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+      <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+      <option lang="ja" value="ja">日本語</option>
+      <option lang="ko" value="ko">한국어</option>
+      <option lang="ar" value="ar">العربية</option>
+    </select>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="kicker" dir="ltr">SCALE-SDM &nbsp; / &nbsp; Two-Pass Hybrid Tracking</p>
+        <h1 data-copy="title">슈퍼드롭 하나를 따라가 보기</h1>
+        <p data-copy="lead">입자는 구름 속을 이동하면서 어떻게 성장할까요? 모의 과정에서 저장한 화면을 한 프레임씩 넘기며 슈퍼드롭 하나의 변화를 살펴보세요.</p>
+      </div>
+      <div class="segmented" id="cases">
+        <button type="button" data-case="warm" data-copy="warm" aria-pressed="true">온난운</button>
+        <button type="button" data-case="cold" data-copy="cold" aria-pressed="false">혼합상 구름</button>
+      </div>
+    </div>
+    <section aria-labelledby="case-title">
+      <div class="case-head">
+        <h2 id="case-title" data-copy="warmTitle">해양 층적운 · DYCOMS-II RF02</h2>
+        <div class="targets">
+          <span data-copy="target">추적 대상</span>
+          <div class="segmented" dir="ltr" id="panels">
+            <button type="button" data-target="a" aria-pressed="true">5a</button>
+            <button type="button" data-target="b" aria-pressed="false">5b</button>
+            <button type="button" data-target="c" aria-pressed="false">5c</button>
+          </div>
+          <bdi id="ice-id" hidden>168 · 658038</bdi>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="film">
+          <div class="screen">
+            <video id="movie" playsinline muted preload="metadata" aria-labelledby="case-title" aria-describedby="explanation"></video>
+            <p role="status" id="status" hidden></p>
+          </div>
+          <div class="playback">
+            <button type="button" id="play" data-copy-aria="play" aria-label="재생">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2L18 10L5 18Z"/></svg>
+            </button>
+            <button type="button" id="prev" data-copy-aria="prev" aria-label="이전 프레임">−</button>
+            <input type="range" id="time" min="0" max="420" step="1" value="0" dir="ltr" data-copy-aria="time" aria-label="모의 시간">
+            <button type="button" id="next" data-copy-aria="next" aria-label="다음 프레임">+</button>
+            <output id="stamp" for="time" dir="ltr">0:00</output>
+          </div>
+          <p id="explanation" data-copy="warmText">영상에는 슈퍼드롭 세 개의 궤적이 모두 표시됩니다. 논문 그림 5에서 패널을 선택하면 해당 입자의 이력을 그래프로 살펴볼 수 있습니다. 영상 한 프레임은 모의 시간 10초에 해당합니다.</p>
+        </div>
+        <div class="measurements">
+          <div class="readings">
+            <div><span data-copy="time">모의 시간</span><strong dir="ltr" id="now"></strong></div>
+            <div><span data-copy="phase">상태</span><strong id="phase"></strong></div>
+            <div><span data-copy="events">누적 기록 건수</span><strong id="count"></strong></div>
+          </div>
+          <figure>
+            <figcaption><span data-copy="height">고도</span><strong id="z" dir="ltr"></strong></figcaption>
+            <svg role="img" id="height" class="chart" dir="ltr" data-copy-aria="height" aria-label="고도"></svg>
+          </figure>
+          <figure>
+            <figcaption><span id="radius-label" data-copy="radius">반지름</span><strong id="r" dir="ltr"></strong></figcaption>
+            <svg role="img" id="radius" class="chart" dir="ltr" data-copy-aria="radius" aria-label="반지름"></svg>
+          </figure>
+          <div class="counts">
+            <span><i data-copy="coal">물방울의 충돌·병합</i> <b id="coal"></b></span>
+            <span hidden><i data-copy="rime">착빙</i> <b id="rime"></b></span>
+            <span hidden><i data-copy="agg">얼음 입자의 응집</i> <b id="agg"></b></span>
+          </div>
+        </div>
+      </div>
+      <div class="event-list">
+        <h3 data-copy="interval">충돌이 기록된 시간 구간</h3>
+        <p data-copy="hint">시간 슬라이더를 움직이거나 두 그래프 중 하나에서 점을 선택하세요. 충돌이 기록된 시간 구간을 선택하면 해당 구간의 마지막 프레임으로 이동합니다.</p>
+        <div class="intervals" dir="ltr"></div>
+      </div>
+    </section>
+    <section id="figures" hidden>
+      <figure>
+        <button type="button" data-zoom="atlas" data-copy-aria="atlas" aria-label="궤적과 입자 특성"><img loading="lazy" data-copy-alt="atlas" alt="궤적과 입자 특성"></button>
+        <figcaption><span data-copy="atlas">궤적과 입자 특성</span><span data-copy="expand">확대</span></figcaption>
+      </figure>
+      <figure>
+        <button type="button" data-zoom="flow" data-copy-aria="flow" aria-label="직접 충돌한 입자"><img loading="lazy" data-copy-alt="flow" alt="직접 충돌한 입자"></button>
+        <figcaption><span data-copy="flow">직접 충돌한 입자</span><span data-copy="expand">확대</span></figcaption>
+        <p data-copy="flowNote">띠의 너비는 모형에서 각 입자 쌍이 대표하는 충돌 횟수를 합한 값이며, 이동한 질량을 뜻하지 않습니다. 대부분의 기록에는 충돌 상대의 식별자가 없습니다. 이 그림은 추적 대상과 직접 충돌한 한 세대만 보여 줍니다.</p>
+      </figure>
+    </section>
+    <footer>
+      <h3 data-copy="sources">자료 출처와 해석</h3>
+      <p id="note" data-copy="warmNote">각 프레임에는 해당 시점까지 선택한 입자의 이력에 기록된 충돌 건수를 표시합니다. 실제 물방울의 개수를 뜻하지는 않습니다.</p>
+      <div class="resources" id="warm-source">
+        <a href="https://gmd.copernicus.org/articles/19/9993/2026/#Ch1.F5" data-copy="paper">논문 · 그림 5</a>
+        <a href="https://doi.org/10.5281/zenodo.20658816" data-copy="video">원본 영상</a>
+        <bdi dir="ltr">Yin, Shima &amp; Lu (2026) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></bdi>
+      </div>
+      <div class="resources" id="cold-source" hidden>
+        <a href="https://drive.google.com/drive/folders/1WosdVnEx8vFrgwaVpu02dbsFJZV-sc67" data-copy="archive">참조 사례</a>
+        <a href="../../assets/tpht/cold.mp4" data-copy="video">원본 영상</a>
+        <bdi dir="ltr">© Chongzhi Yin · 2026</bdi>
+      </div>
+    </footer>
+  </main>
+  <dialog>
+    <form method="dialog"><button type="submit" data-copy="close">닫기</button></form>
+    <a target="_blank" rel="noopener"><img alt=""></a>
+  </dialog>
+  <script src="../../assets/tpht/copy.js"></script>
+  <script src="../../assets/tpht/series.js"></script>
+  <script src="../../assets/tpht/reader.js"></script>
+</body>
+</html>

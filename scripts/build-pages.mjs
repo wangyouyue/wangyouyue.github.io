@@ -1,0 +1,74 @@
+// Generate static language versions from the two root pages; run with Node, no install.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+const base = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = name => readFileSync(resolve(base, name), 'utf8');
+const write = (name, value) => {
+  const file = resolve(base, name);
+  mkdirSync(dirname(file), {recursive:true});
+  writeFileSync(file, value);
+};
+const dict = name => JSON.parse(read(name).replace(/^window\.\w+ = /,'').trim().replace(/;$/,''));
+const home = dict('assets/research-copy.js');
+const demo = dict('assets/tpht/copy.js');
+const labels = {en:'EN', 'zh-Hans':'简', 'zh-Hant':'繁', ja:'日', ko:'한', ar:'ع'};
+const locales = Object.keys(labels);
+const origin = 'https://yinchongzhi.github.io/';
+const urls = [];
+const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+function textContent(template, copy) {
+  function value(key) {
+    if (typeof copy[key] !== 'string') throw Error('Missing copy: '+key);
+    return copy[key];
+  }
+  // data-copy marks leaf elements; inline formatting may use different child tags.
+  let markup = template.replace(/<([\w-]+)( [^>]*?\bdata-copy="(\w+)"[^>]*)>[\s\S]*?<\/\1>/g,
+    (_,tag,attrs,key)=>'<'+tag+attrs+'>'+value(key)+'</'+tag+'>');
+  return markup.replace(/<[\w-]+ [^>]*?data-copy-(aria|alt)="(\w+)"[^>]*>/g, (tag, kind, key)=>{
+    const attr = kind === 'aria' ? 'aria-label' : 'alt';
+    const pattern = new RegExp(' '+attr+'="[^"]*"');
+    return tag.replace(pattern,'').replace(/>$/, ' '+attr+'="'+escape(value(key))+'">');
+  });
+}
+
+for (const dir of ['', 'tpht/']) {
+  const source = read(dir+'index.html');
+  const path = lang => dir + (lang ? lang.toLowerCase()+'/' : '');
+  const alternate = [...locales,''].map(l=>'  <link rel="alternate" hreflang="'+(l||'x-default')+'" href="'+origin+path(l)+'">').join('\n');
+  for (const locale of ['',...locales]) {
+    const lang = locale || 'en';
+    const url = origin+path(locale);
+    const copy = dir ? {...demo[lang], languageTriggerAria:home[lang].languageTriggerAria} : home[lang];
+    const title = dir ? 'TPHT · '+copy.title+' — Chongzhi Yin' : copy.pageTitle;
+    const description = dir ? copy.lead : copy.metaDescription;
+    const htmlAttrs = ' lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'" data-theme-mode="system" data-language="'+lang+'"'+(locale ? ' data-locale="'+lang+'"' : '');
+    let out = textContent(source,copy)
+      .replace(/<html[^>]*>/, '<html'+htmlAttrs+'>')
+      .replace(/<title>.*?<\/title>/,'<title>'+escape(title)+'</title>')
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="'+escape(description)+'">')
+      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="'+escape(description)+'">')
+      .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="'+escape(title)+'">')
+      .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="'+url+'">')
+      .replace(/^  <link rel="alternate".*\n/gm,'')
+      .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="'+url+'">\n'+alternate)
+      .replace(/(data-current-language[^>]*>)[^<]*/, '$1'+labels[lang])
+      .replace(/<button [^>]*data-lang="([^"]+)"[^>]*>/g, (s,l)=>s.replace(' class="active"', '').replace('<button ',l===lang?'<button class="active" ':'<button ').replace(/aria-pressed="\w+"/,'aria-pressed="'+(l===lang)+'"'))
+      .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(s,body)=>{
+        const data=JSON.parse(body);
+        if(data['@type']!=='ProfilePage') return s;
+        Object.assign(data,{url, inLanguage:lang});
+        return '<script type="application/ld+json">\n    '+JSON.stringify(data,null,2).replaceAll('\n','\n    ')+'\n  </script>';
+      });
+    if(locale) {
+      out=out.replace(/(src|href|poster)="((?:\.\.\/)?assets\/)/g,'$1="../$2')
+        .replace('data-explore href="tpht/"','data-explore href="../tpht/'+locale.toLowerCase()+'/"')
+        .replace('data-profile href="../"','data-profile href="../../'+locale.toLowerCase()+'/"');
+    }
+    write(path(locale)+'index.html', out);
+    urls.push(url);
+  }
+}
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  urls.map(url=>'  <url><loc>'+url+'</loc><lastmod>2026-12-12</lastmod></url>').join('\n')+'\n</urlset>\n');
+console.log('Built '+urls.length+' pages.');

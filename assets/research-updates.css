@@ -209,6 +209,68 @@ body {
   margin-block-start: .5rem;
 }
 
+.software-section {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.25rem 4vw;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.software-section .study-lead { margin-top: 0; }
+.software-section h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); text-align: match-parent; }
+.software-release { font: .83rem/1.65 ui-monospace, monospace; color: var(--ink-soft); overflow-wrap: anywhere; text-align: match-parent; }
+.resource-links .explore-link { background: var(--ink); color: var(--paper); }
+.resource-links .explore-link:hover { background: var(--ink-soft); color: var(--paper); }
+@media (max-width: 750px) {
+  .software-section { grid-template-columns: minmax(0,1fr); }
+}
+
+.nav-popover {
+  position: absolute;
+  top: calc(100% - 2px);
+  z-index: 30;
+  inline-size: min(17rem, calc(100vw - 20px));
+  max-height: calc(100dvh - 160px);
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 12px 36px #061d3625, inset 0 1px 0 var(--glass-highlight);
+  padding: 6px;
+}
+.nav-popover a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem .9rem;
+  border-radius: 13px;
+  font-size: .95rem;
+  color: var(--ink);
+}
+.nav-popover small { font-size: .76rem; color: var(--ink-soft); }
+.nav-popover a:is(:focus-visible,:hover) { background: var(--mist); }
+.disclose { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg); }
+#more-trigger:not([hidden]) {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+  background: var(--glass-selected);
+  cursor: pointer;
+}
+header.compact .nav-links { justify-content: space-between; overflow: visible; gap: 2px; }
+header.compact .nav-links :is(a[href="#links"],a[target]) { display: none; }
+header.compact .nav-links a { padding-inline: clamp(.2rem, 1vw, .75rem); justify-content: center; flex: 1 1 auto; gap: .3rem; }
+@media (max-width: 550px) {
+  header.compact .nav-links a { font-size: clamp(.72rem, 3.3vw, .87rem); letter-spacing: 0; }
+  header.compact .nav-links a .icon { display: none; }
+}
+
 .cv-updated {
   margin-block: .625rem 0;
   color: var(--ink-soft);
