@@ -1,6 +1,6 @@
 # Chongzhi Yin — Academic Profile
 
-Static source for <https://wangyouyue.github.io/>.
+Static source for <https://yinchongzhi.github.io/>.
 
 The website is a self-contained, responsive HTML page with English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Arabic content. It includes selected publications, research interests, academic experience, honors, public researcher profiles, a public CV link, institutional contact information, system-aware appearance modes, and accessible navigation. Search-engine discovery is supported by canonical metadata, `ProfilePage` structured data, `robots.txt`, and `sitemap.xml`.
 
@@ -15,6 +15,6 @@ GitHub Pages serves the files in the `main` branch root. Update `index.html` and
 - `assets/research-tools.js` reads three journal articles and the AGU26 conference abstract under `assets/citations/` for the copy/download dialog.
 - The AGU26 entry at `#agu26` uses the meeting's local date, the [official abstract](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2096914) and the [A43B program](https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Session/284928#isCurrent).
 - The TPHT video streams from the published Zenodo record after playback starts. The local poster and its attribution are documented in `assets/RESEARCH_MEDIA.md`.
-- The public CV was updated on 11 December 2026.
+- The public CV includes the 11 December 2026 research update and the new GitHub and homepage links as of 12 December 2026.
 
-The ChatGPT Sites project contains a matching copy under `web/`. Both destinations were synchronized for this update. Future changes require updating and deploying both copies; no automatic synchronization is configured.
+The ChatGPT Sites project mirrors the public site under `web/`. Synchronize the two copies manually when publishing changes.

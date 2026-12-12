@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wangyouyue.github.io/sitemap.xml
+Sitemap: https://yinchongzhi.github.io/sitemap.xml
